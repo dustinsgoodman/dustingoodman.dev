@@ -1,0 +1,24 @@
+# Shared by the PR check (offline, internal links only) and the weekly
+# external check in .github/workflows/links-weekly.yml.
+
+exclude_path = ["dist/_astro"]
+index_files = ["index.html"]
+accept = ["200..=299", "429"]
+max_concurrency = 8
+timeout = 20
+max_retries = 2
+user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+
+exclude = [
+  # Recordings are checked by scripts/check-media.mjs instead: their pages
+  # answer 200 even when the video or episode is gone.
+  '^https?://(www\.)?(youtube\.com|youtu\.be|vimeo\.com|player\.vimeo\.com|open\.spotify\.com|podcasts\.apple\.com|embed\.podcasts\.apple\.com)/',
+  # The site's own absolute URLs (canonical, social tags) point at production.
+  '^https://dustingoodman\.dev',
+  # Both refuse automated requests (LinkedIn answers 999, Medium 403).
+  '^https://(www\.)?linkedin\.com/',
+  '^https://([\w-]+\.)?medium\.com/',
+]
+
+# npmjs.com refuses bots; the registry answers 404 for missing packages.
+remap = ["https://www\\.npmjs\\.com/package/(.+) https://registry.npmjs.org/$1"]
