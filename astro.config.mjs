@@ -5,10 +5,33 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import fs from 'node:fs';
 
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeExternalLinks from 'rehype-external-links';
 import rehypeSlug from 'rehype-slug';
+
+const redirects = {
+	'/blog/202220414-serverless-template-announcement':
+		'/blog/20220414-serverless-template-announcement',
+	'/blog/202040506-thoughts-on-the-future-of-http-apis':
+		'/blog/20240506-thoughts-on-the-future-of-http-apis',
+};
+
+// Astro writes each redirect as an HTML page with a meta refresh. Netlify
+// serves real 301s from _redirects; `!` lets them win over those pages.
+/** @type {import('astro').AstroIntegration} */
+const netlifyRedirects = {
+	name: 'netlify-redirects',
+	hooks: {
+		'astro:build:done': ({ dir }) => {
+			const rules = Object.entries(redirects).map(
+				([from, to]) => `${from} ${to} 301!`
+			);
+			fs.writeFileSync(new URL('_redirects', dir), rules.join('\n') + '\n');
+		},
+	},
+};
 
 // https://docs.astro.build/reference/configuration-reference
 export default defineConfig({
@@ -38,14 +61,9 @@ export default defineConfig({
 			],
 		}),
 	},
-	integrations: [mdx(), react(), sitemap()],
+	integrations: [mdx(), react(), sitemap(), netlifyRedirects],
 	vite: {
 		plugins: [tailwindcss()],
 	},
-	redirects: {
-		'/blog/202220414-serverless-template-announcement':
-			'/blog/20220414-serverless-template-announcement',
-		'/blog/202040506-thoughts-on-the-future-of-http-apis':
-			'/blog/20240506-thoughts-on-the-future-of-http-apis',
-	},
+	redirects,
 });

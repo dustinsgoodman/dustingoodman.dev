@@ -1,0 +1,20 @@
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+# Astro puts a content hash in every file name under /_astro/, so a changed
+# file always gets a new URL.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# No script or frame source policy: pages use inline scripts, Google
+# Analytics, Twitter widgets and YouTube, Vimeo, Spotify and Apple players.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
