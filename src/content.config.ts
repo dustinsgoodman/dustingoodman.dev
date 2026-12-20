@@ -46,6 +46,7 @@ const podcastCollection = defineCollection({
 				'The Leadership Exchange',
 				'FSJam',
 				'Human Side of Dev',
+				'COMPRESSEDfm',
 			]),
 			link: z.url(),
 			embed: z.url(),

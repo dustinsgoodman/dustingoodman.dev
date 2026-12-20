@@ -6,7 +6,7 @@
 		"color-contrast": 9
 	},
 	"light /community/": {
-		"color-contrast": 32
+		"color-contrast": 33
 	},
 	"dark /": {},
 	"dark /about/": {},
@@ -15,6 +15,6 @@
 		"color-contrast": 9
 	},
 	"dark /community/": {
-		"color-contrast": 32
+		"color-contrast": 33
 	}
 }
