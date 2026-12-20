@@ -27,8 +27,8 @@ const videosCollection = defineCollection({
 			description: z.string(),
 			date: z.date(),
 			event: z.string().optional(),
-			link: z.url().optional(),
-			embed: z.url().optional(),
+			link: z.url(),
+			embed: z.url(),
 		}),
 });
 
@@ -47,9 +47,9 @@ const podcastCollection = defineCollection({
 				'FSJam',
 				'Human Side of Dev',
 			]),
-			link: z.url().optional(),
-			embed: z.url().optional(),
-			source: z.enum(['Apple Podcasts', 'Spotify', 'YouTube']).optional(),
+			link: z.url(),
+			embed: z.url(),
+			source: z.enum(['Apple Podcasts', 'Spotify', 'YouTube']),
 		}),
 });
 
