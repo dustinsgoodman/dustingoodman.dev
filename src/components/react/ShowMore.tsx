@@ -34,7 +34,7 @@ const ShowMore: FC<ShowMoreProps> = ({ text }) => {
 				<>
 					&nbsp;
 					<button
-						className="text-blue-500 hover:underline"
+						className="text-blue-700 hover:underline dark:text-blue-300"
 						onClick={toggleExpanded}
 					>
 						{expanded ? 'Read less' : 'Read more'}
