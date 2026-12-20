@@ -12,6 +12,7 @@ import rehypeSlug from 'rehype-slug';
 
 // https://docs.astro.build/reference/configuration-reference
 export default defineConfig({
+	compressHTML: true,
 	site: 'https://dustingoodman.dev/',
 	markdown: {
 		syntaxHighlight: 'shiki',

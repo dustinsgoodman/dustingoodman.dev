@@ -1,6 +1,8 @@
-@import 'tailwindcss';
+/* Loaded without cascade layers so the element styles below, such as a:hover, can still win on specificity. */
+@import 'tailwindcss/theme.css';
+@import 'tailwindcss/preflight.css';
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:is(.dark *));
 
 @theme {
 	--font-sans:
@@ -9,131 +11,154 @@
 	--font-mono:
 		'Azeret Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
 		'Liberation Mono', 'Courier New', monospace;
+
+	--color-blue-100: #dbeafe;
+	--color-blue-200: #bfdbfe;
+	--color-blue-300: #93c5fd;
+	--color-blue-400: #60a5fa;
+	--color-blue-500: #3b82f6;
+	--color-blue-600: #2563eb;
+	--color-blue-700: #1d4ed8;
+	--color-blue-800: #1e40af;
+	--color-blue-900: #1e3a8a;
+	--color-gray-100: #f3f4f6;
+	--color-gray-200: #e5e7eb;
+	--color-gray-500: #6b7280;
+	--color-gray-600: #4b5563;
+	--color-gray-700: #374151;
+	--color-gray-900: #111827;
+	--color-neutral-900: #171717;
+	--color-sky-200: #bae6fd;
+	--color-sky-400: #38bdf8;
+	--color-slate-100: #f1f5f9;
+	--color-slate-300: #cbd5e1;
+	--color-slate-400: #94a3b8;
+	--color-slate-900: #0f172a;
 }
 
-@layer base {
-	*,
-	::before,
-	::after {
-		border-color: var(--color-gray-200, currentcolor);
-	}
+*,
+::before,
+::after {
+	border-color: var(--color-gray-200, currentcolor);
+}
 
-	button:not(:disabled) {
-		cursor: pointer;
-	}
+button:not(:disabled) {
+	cursor: pointer;
+}
 
-	html {
-		font-display: swap;
-		font-size: 18px;
-		scroll-padding-top: 5rem;
-	}
+html {
+	font-display: swap;
+	font-size: 18px;
+	scroll-padding-top: 5rem;
+}
 
-	body {
-		@apply m-0 text-gray-900;
-	}
+body {
+	@apply m-0 text-gray-900;
+}
 
-	* {
-		@apply box-content;
-	}
+* {
+	@apply box-content;
+}
 
-	img {
-		@apply mx-auto h-auto max-w-full;
-	}
+img {
+	@apply mx-auto h-auto max-w-full;
+}
 
-	h1 {
-		@apply my-4 text-4xl font-bold;
-	}
+h1 {
+	@apply my-4 text-4xl font-bold;
+}
 
-	h2 {
-		@apply mb-4 text-3xl font-bold;
-	}
+h2 {
+	@apply mb-4 text-3xl font-bold;
+}
 
-	h3 {
-		@apply mb-2 text-2xl font-bold;
-	}
+h3 {
+	@apply mb-2 text-2xl font-bold;
+}
 
-	a {
-		@apply text-blue-900 hover:text-blue-500 hover:underline dark:text-blue-200 dark:hover:text-blue-400;
-	}
+a {
+	@apply text-blue-900 hover:text-blue-500 hover:underline dark:text-blue-200 dark:hover:text-blue-400;
+}
 
-	.post-content a {
-		@apply underline;
-	}
+.post-content a {
+	@apply underline;
+}
 
-	p {
-		@apply mb-4 block;
-		line-height: var(--leading-relaxed);
-	}
+p {
+	@apply mb-4 block;
+	line-height: var(--leading-relaxed);
+}
 
-	ol,
-	ul {
-		@apply ml-8 list-outside;
-	}
+ol,
+ul {
+	@apply ml-8 list-outside;
+}
 
-	ol {
-		@apply list-decimal;
-	}
+ol {
+	@apply list-decimal;
+}
 
-	ul {
-		@apply list-disc;
-	}
+ul {
+	@apply list-disc;
+}
 
-	li {
-		@apply mb-2;
-	}
+li {
+	@apply mb-2;
+}
 
-	li > p {
-		@apply mb-1;
-	}
+li > p {
+	@apply mb-1;
+}
 
-	p > img {
-		@apply mx-auto;
-	}
+p > img {
+	@apply mx-auto;
+}
 
-	pre {
-		@apply p-2;
-		@apply mb-4;
-		font-display: swap;
-		font-size: 14px;
-	}
+pre {
+	@apply p-2;
+	@apply mb-4;
+	font-display: swap;
+	font-size: 14px;
+}
 
-	blockquote {
-		@apply border-l-4 px-4 italic;
-	}
+blockquote {
+	@apply border-l-4 px-4 italic;
+}
 
-	iframe {
-		@apply mx-auto w-full max-w-full aspect-video;
-	}
+iframe {
+	@apply mx-auto w-full max-w-full aspect-video;
+}
 
-	.copy-code {
-		@apply bg-blue-600 text-white;
-		position: absolute;
-		top: 0;
-		right: 0;
-		padding: 0.25rem 0.5rem;
-		font-size: 0.75rem;
-		line-height: 1rem;
-	}
+.copy-code {
+	@apply bg-blue-600 text-white;
+	position: absolute;
+	top: 0;
+	right: 0;
+	padding: 0.25rem 0.5rem;
+	font-size: 0.75rem;
+	line-height: 1rem;
+}
 
-	.copy-code:hover {
-		@apply bg-blue-800;
-	}
+.copy-code:hover {
+	@apply bg-blue-800;
+}
 
-	.twitter-tweet {
-		@apply mx-auto;
-	}
+.twitter-tweet {
+	@apply mx-auto;
+}
 
-	.card-section article {
-		animation: highlight;
-		animation-timeline: view(inline);
-	}
+.card-section article {
+	animation: highlight;
+	animation-timeline: view(inline);
+}
 
-	@keyframes highlight {
-		from {
-			opacity: 0;
-		}
-		to {
-			opacity: 1;
-		}
+@keyframes highlight {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
 	}
 }
+
+@tailwind utilities;
