@@ -17,7 +17,7 @@ const { page, category } = Astro.props;
 	<h1 class="my-2 text-center">My Blog</h1>
 	<BlogCategorySelector activeCategory={category} />
 	<div
-		class="grid grid-cols-1 gap-4 gap-y-6 px-4 my-4 sm:grid-cols-2 md:grid-cols-3"
+		class="my-4 grid grid-cols-1 gap-4 gap-y-6 px-4 sm:grid-cols-2 md:grid-cols-3"
 	>
 		{page.data.map((post) => <BlogPostPreview post={post} />)}
 	</div>

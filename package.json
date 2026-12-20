@@ -8,16 +8,17 @@
 		"build": "astro build",
 		"preview": "astro preview",
 		"check": "astro check",
-		"format": "prettier -w src/.",
-		"format:check": "prettier --check src astro.config.mjs",
-		"verify": "pnpm check && pnpm format:check && pnpm build && pnpm audit"
+		"format": "oxfmt src astro.config.mjs",
+		"format:check": "oxfmt --check src astro.config.mjs",
+		"lint": "oxlint --deny-warnings src astro.config.mjs",
+		"verify": "pnpm check && pnpm lint && pnpm format:check && pnpm build && pnpm audit"
 	},
 	"devDependencies": {
+		"@astrojs/compiler-rs": "^0.6.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"astro": "^7.5.2",
-		"prettier": "^3.10.3",
-		"prettier-plugin-astro": "^1.1.2",
-		"prettier-plugin-tailwindcss": "^0.8.1",
+		"oxfmt": "^0.83.0",
+		"oxlint": "^1.98.0",
 		"rehype-autolink-headings": "^7.1.0",
 		"rehype-external-links": "^3.0.0",
 		"tailwindcss": "^4.3.5",

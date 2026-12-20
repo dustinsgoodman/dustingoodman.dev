@@ -14,10 +14,10 @@ import TeamIcon from '@/components/Icons/TeamIcon.astro';
 	title="About | Dustin Goodman"
 	description="Learn more about Dustin Goodman"
 >
-	<section class="container relative mx-auto flex flex-col items-center">
+	<section class="relative container mx-auto flex flex-col items-center">
 		<h1 class="my-2 text-center">I'm Dustin Goodman</h1>
 		<Image
-			class="my-2 block w-1/2 md:w-1/4 rounded-xl"
+			class="my-2 block w-1/2 rounded-xl md:w-1/4"
 			src={headshotImg}
 			alt="Dustin Goodman Headshot"
 			loading="lazy"
@@ -40,7 +40,7 @@ import TeamIcon from '@/components/Icons/TeamIcon.astro';
 		</div>
 	</section>
 	<section
-		class="container relative mx-auto flex max-w-prose flex-col items-center py-4"
+		class="relative container mx-auto flex max-w-prose flex-col items-center py-4"
 	>
 		<p class="px-2">
 			I am an engineering leader, writer, speaker, and dog dad. I work as a
@@ -49,7 +49,7 @@ import TeamIcon from '@/components/Icons/TeamIcon.astro';
 				href="https://clickup.com/"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="underline text-blue-800 hover:text-blue-500 dark:text-blue-200 dark:hover:text-blue-400"
+				class="text-blue-800 underline hover:text-blue-500 dark:text-blue-200 dark:hover:text-blue-400"
 				>ClickUp</a
 			>, where I lead their Chat team to help people be more productive and save
 			them time. I am an expert product engineer with over a decade of industry
@@ -67,28 +67,24 @@ import TeamIcon from '@/components/Icons/TeamIcon.astro';
 			to any web-based technology stack and team.
 		</p>
 	</section>
-	<section class="container relative mx-auto flex flex-col items-center">
+	<section class="relative container mx-auto flex flex-col items-center">
 		<h2 class="mb-4 text-center text-xl font-bold uppercase">
 			Connect with me
 		</h2>
 		<ul
-			class="px-8 ml-0 flex flex-wrap list-none items-center justify-center space-x-4"
+			class="ml-0 flex list-none flex-wrap items-center justify-center space-x-4 px-8"
 		>
-			{
-				socialLinks.map(({ href, label, icon: Icon }) => (
-					<li>
-						<a
-							href={href}
-							target="_blank"
-							rel="noopener noreferrer"
-							aria-label={label}
-							class="block rounded-full bg-blue-600 p-2 text-4xl text-white hover:bg-blue-900 hover:text-slate-100 dark:bg-white dark:text-blue-900 dark:hover:bg-slate-300 dark:hover:text-blue-700"
-						>
-							<Icon />
-						</a>
-					</li>
-				))
-			}
+			{socialLinks.map(({ href, label, icon: Icon }) => <li>
+				<a
+					href={href}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={label}
+					class="block rounded-full bg-blue-600 p-2 text-4xl text-white hover:bg-blue-900 hover:text-slate-100 dark:bg-white dark:text-blue-900 dark:hover:bg-slate-300 dark:hover:text-blue-700"
+				>
+					<Icon />
+				</a>
+			</li>)}
 		</ul>
 	</section>
 </Layout>
