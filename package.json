@@ -8,7 +8,9 @@
 		"build": "astro build",
 		"preview": "astro preview",
 		"check": "astro check",
-		"format": "prettier -w src/."
+		"format": "prettier -w src/.",
+		"format:check": "prettier --check src astro.config.mjs",
+		"verify": "pnpm check && pnpm format:check && pnpm build && pnpm audit"
 	},
 	"devDependencies": {
 		"@tailwindcss/vite": "^4.3.5",
