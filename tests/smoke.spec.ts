@@ -1,0 +1,81 @@
+import { expect, test } from '@playwright/test';
+import config from '../astro.config.mjs';
+
+test.beforeEach(async ({ page }) => {
+	await page.route(/googletagmanager\.com|google-analytics\.com/, (route) =>
+		route.abort()
+	);
+});
+
+const isDark = (page: import('@playwright/test').Page) =>
+	page.evaluate(() => document.documentElement.classList.contains('dark'));
+
+test('theme toggle switches to dark and keeps it across pages', async ({
+	page,
+}) => {
+	await page.emulateMedia({ colorScheme: 'light' });
+	await page.goto('/');
+	expect(await isDark(page)).toBe(false);
+
+	await page.locator('header .themeToggle').first().click();
+	expect(await isDark(page)).toBe(true);
+
+	await page.getByRole('link', { name: 'Blog', exact: true }).first().click();
+	await expect(page).toHaveURL(/\/blog\/?$/);
+	expect(await isDark(page)).toBe(true);
+
+	await page.reload();
+	expect(await isDark(page)).toBe(true);
+});
+
+test('mobile menu opens with the navigation links', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/');
+	const menu = page.locator('#mobile-nav-menu');
+	await expect(menu).toBeHidden();
+
+	await page.getByRole('button', { name: 'Open navigation menu' }).click();
+	await expect(menu).toBeVisible();
+	await menu.getByRole('link', { name: 'Community' }).click();
+	await expect(page).toHaveURL(/\/community\/?$/);
+});
+
+test('"Read more" expands a community card', async ({ page }) => {
+	await page.goto('/community/');
+	const cards = page.locator('article');
+	const index = await cards.evaluateAll((all) =>
+		all.findIndex((card) => card.textContent?.includes('Read more'))
+	);
+	const card = cards.nth(index);
+	const before = (await card.innerText()).length;
+
+	await card.getByRole('button', { name: 'Read more' }).click();
+	await expect(card.getByRole('button', { name: 'Read less' })).toBeVisible();
+	expect((await card.innerText()).length).toBeGreaterThan(before);
+});
+
+test('code block copy button copies the code', async ({ page, context }) => {
+	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+	await page.goto('/blog/20220420-debugging-serverless-funtions/');
+	const code = page.locator('pre.astro-code code').first();
+
+	await page.locator('.copy-code').first().click();
+	const copied = await page.evaluate(() => navigator.clipboard.readText());
+	expect(copied).toBe(await code.innerText());
+});
+
+for (const [from, to] of Object.entries(config.redirects ?? {})) {
+	const target = typeof to === 'string' ? to : to.destination;
+	test(`redirect ${from} reaches ${target}`, async ({ page }) => {
+		await page.goto(from);
+		await expect(page).toHaveURL(new RegExp(`${target}/?$`));
+		await expect(page.locator('h1')).not.toBeEmpty();
+	});
+}
+
+test('unknown pages return the 404 page', async ({ page }) => {
+	const response = await page.goto('/no-such-page/');
+	expect(response?.status()).toBe(404);
+	await expect(page).toHaveTitle('Not found | Dustin Goodman');
+	await expect(page.locator('header')).toBeVisible();
+});

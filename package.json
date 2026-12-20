@@ -8,11 +8,12 @@
 		"build": "astro build",
 		"preview": "astro preview",
 		"check": "astro check",
-		"format": "oxfmt src scripts astro.config.mjs",
-		"format:check": "oxfmt --check src scripts astro.config.mjs",
-		"lint": "oxlint --deny-warnings src scripts astro.config.mjs",
-		"verify": "pnpm check && pnpm lint && pnpm format:check && pnpm build && pnpm audit",
-		"compare": "node scripts/compare-builds.mjs"
+		"format": "oxfmt src scripts tests playwright.config.ts astro.config.mjs",
+		"format:check": "oxfmt --check src scripts tests playwright.config.ts astro.config.mjs",
+		"lint": "oxlint --deny-warnings src scripts tests playwright.config.ts astro.config.mjs",
+		"compare": "node scripts/compare-builds.mjs",
+		"test:smoke": "playwright test",
+		"verify": "pnpm check && pnpm lint && pnpm format:check && pnpm build && pnpm test:smoke && pnpm audit"
 	},
 	"devDependencies": {
 		"@astrojs/compiler-rs": "^0.6.0",
