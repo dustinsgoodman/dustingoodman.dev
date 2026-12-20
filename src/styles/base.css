@@ -126,7 +126,7 @@ blockquote {
 }
 
 iframe {
-	@apply mx-auto w-full max-w-full aspect-video;
+	@apply mx-auto aspect-video w-full max-w-full;
 }
 
 .copy-code {

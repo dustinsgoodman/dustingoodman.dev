@@ -12,14 +12,10 @@ const visibleCategories = allCategories.filter(
 ---
 
 <div class="flex flex-wrap items-start justify-center">
-	{
-		visibleCategories.map((category) => (
-			<a
-				href={`/blog/${category}`}
-				class="bg-black m-2 p-2 rounded-sm text-blue-100 hover:text-blue-300 dark:bg-blue-100 dark:text-blue-900"
-			>
-				{category}
-			</a>
-		))
-	}
+	{visibleCategories.map((category) => <a
+		href={`/blog/${category}`}
+		class="m-2 rounded-sm bg-black p-2 text-blue-100 hover:text-blue-300 dark:bg-blue-100 dark:text-blue-900"
+	>
+		{category}
+	</a>)}
 </div>

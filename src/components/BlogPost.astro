@@ -23,18 +23,16 @@ const { title, date, heroImage, tags } = post.data;
 		{formatDate(date)}
 	</p>
 	<div class="mb-4 flex flex-wrap content-evenly justify-center gap-2">
-		{
-			tags?.map((tag) => (
-				<span class="mx-1 inline-block rounded-full bg-blue-200 px-3 py-1 text-sm font-semibold text-gray-700">
-					{tag}
-				</span>
-			))
-		}
+		{tags?.map((tag) => <span
+			class="mx-1 inline-block rounded-full bg-blue-200 px-3 py-1 text-sm font-semibold text-gray-700"
+		>
+			{tag}
+		</span>)}
 	</div>
 	<hr
 		class="h-px border-0 bg-linear-to-r/srgb from-gray-100 via-gray-700 to-gray-100 dark:from-gray-600 dark:via-gray-100 dark:to-gray-600"
 	/>
-	<div class="px-4 py-8 post-content">
+	<div class="post-content px-4 py-8">
 		<slot />
 	</div>
 </article>
