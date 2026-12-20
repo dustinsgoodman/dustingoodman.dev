@@ -1,0 +1,72 @@
+name: Weekly link check
+
+on:
+  schedule:
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/links-weekly.yml
+      - scripts/check-media.mjs
+      - lychee.toml
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  external:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Check recordings
+        id: media
+        continue-on-error: true
+        run: node scripts/check-media.mjs dist "$RUNNER_TEMP/media.md"
+      - name: Check other external links
+        id: links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          lycheeVersion: v0.24.2
+          args: --no-progress --root-dir ${{ github.workspace }}/dist dist
+          output: ${{ runner.temp }}/links.md
+          fail: false
+      - name: Write the report
+        run: |
+          {
+            echo "Weekly check of the built site's external links and recordings."
+            echo
+            echo "## Recordings"
+            echo
+            cat "$RUNNER_TEMP/media.md"
+            echo
+            echo "## Other links"
+            echo
+            cat "$RUNNER_TEMP/links.md"
+          } > "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the link check issue
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED: ${{ steps.media.outcome == 'failure' || steps.links.outputs.exit_code != '0' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          issue=$(gh issue list --label link-check --state open --json number --jq '.[0].number // empty')
+          if [ "$FAILED" = true ]; then
+            echo -e "\n[Workflow run]($RUN_URL)" >> "$RUNNER_TEMP/report.md"
+            if [ -n "$issue" ]; then
+              gh issue edit "$issue" --body-file "$RUNNER_TEMP/report.md"
+            else
+              gh issue create --title "Broken external links or recordings" --label link-check --body-file "$RUNNER_TEMP/report.md"
+            fi
+          elif [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "All external links and recordings pass as of $RUN_URL."
+          fi
