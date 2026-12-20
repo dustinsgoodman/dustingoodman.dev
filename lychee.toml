@@ -18,6 +18,8 @@ exclude = [
   # Both refuse automated requests (LinkedIn answers 999, Medium 403).
   '^https://(www\.)?linkedin\.com/',
   '^https://([\w-]+\.)?medium\.com/',
+  # Amazon answers 503 to cloud runners at random, so results there are noise.
+  '^https://(a\.co|(www\.)?amazon\.com)/',
 ]
 
 # npmjs.com refuses bots; the registry answers 404 for missing packages.
