@@ -54,3 +54,48 @@ jobs:
           args: --offline --no-progress --root-dir ${{ github.workspace }}/dist --index-files index.html --include-fragments dist
           fail: true
           jobSummary: true
+
+  compare:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build && mv dist "$RUNNER_TEMP/dist-head"
+      - name: Build the base branch
+        run: |
+          git worktree add "$RUNNER_TEMP/base" "origin/${{ github.base_ref }}"
+          cd "$RUNNER_TEMP/base"
+          pnpm install --frozen-lockfile
+          pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: node scripts/compare-builds.mjs "$RUNNER_TEMP/base/dist" "$RUNNER_TEMP/dist-head" "$RUNNER_TEMP/compare"
+      - run: cat "$RUNNER_TEMP/compare/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: compare-builds
+          path: ${{ runner.temp }}/compare
+      - name: Post the report on the PR
+        # Dependabot and fork PRs get a read-only token, so posting can fail there.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq '[.[] | select(.body | startswith("<!-- compare-builds -->"))][0].id // empty')
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/compare/report.md" >/dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$RUNNER_TEMP/compare/report.md" >/dev/null
+          fi

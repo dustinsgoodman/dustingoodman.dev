@@ -5,3 +5,4 @@
 - Never ship a visual design change without Dustin's review. Dependency upgrades must keep the site looking the same: compare against a build of `main`.
 - Content in `src/content` is Dustin's own writing. Fix typos, dates and dead links; raise factual disagreements as issues instead of rewriting claims.
 - Community entries whose recording went private keep their original links.
+- Every PR gets a `compare-builds` comment: page text and screenshots against the base branch. To run it locally, build both branches and run `pnpm compare <base dist> <head dist> <out dir>`. Read it before calling a change visually safe.
