@@ -99,3 +99,49 @@ jobs:
           else
             gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$RUNNER_TEMP/compare/report.md" >/dev/null
           fi
+
+  smoke:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Wait for the Netlify deploy preview
+        id: preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          for attempt in $(seq 1 40); do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/statuses" \
+              --jq '[.[] | select(.context == "netlify/dustinsgoodman/deploy-preview")][0] | "\(.state) \(.target_url)"')
+            state=${status%% *}
+            if [ "$state" = success ]; then
+              echo "url=${status#* }" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if [ "$state" = failure ] || [ "$state" = error ]; then
+              echo "Deploy preview failed: $status"
+              exit 1
+            fi
+            sleep 15
+          done
+          echo "Deploy preview not ready after 10 minutes"
+          exit 1
+      - run: pnpm test:smoke
+        env:
+          BASE_URL: ${{ steps.preview.outputs.url }}
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-test-results
+          path: test-results

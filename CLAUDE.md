@@ -6,3 +6,4 @@
 - Content in `src/content` is Dustin's own writing. Fix typos, dates and dead links; raise factual disagreements as issues instead of rewriting claims.
 - Community entries whose recording went private keep their original links.
 - Every PR gets a `compare-builds` comment: page text and screenshots against the base branch. To run it locally, build both branches and run `pnpm compare <base dist> <head dist> <out dir>`. Read it before calling a change visually safe.
+- Smoke tests in `tests/` cover the theme toggle, mobile menu, "Read more", copy button, redirects and 404. `pnpm test:smoke` runs them on the local build; CI runs them against the Netlify deploy preview. Run `pnpm exec playwright install chromium` once first.
