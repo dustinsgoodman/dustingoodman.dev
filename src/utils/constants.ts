@@ -37,3 +37,4 @@ export const socialLinks = [
 		icon: TwitterIcon,
 	},
 ];
+export const broken: number = "x";
