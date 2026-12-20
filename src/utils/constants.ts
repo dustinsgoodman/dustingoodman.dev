@@ -22,7 +22,7 @@ export const socialLinks = [
 		icon: GithubIcon,
 	},
 	{
-		href: 'https://www.twitch.tv/sharocko',
+		href: 'https://www.twitch.tv/dustinsgoodman',
 		label: "Dustin's Twitch",
 		icon: TwitchIcon,
 	},

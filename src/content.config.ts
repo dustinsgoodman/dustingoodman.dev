@@ -27,8 +27,8 @@ const videosCollection = defineCollection({
 			description: z.string(),
 			date: z.date(),
 			event: z.string().optional(),
-			link: z.url(),
-			embed: z.url(),
+			link: z.url().optional(),
+			embed: z.url().optional(),
 		}),
 });
 
@@ -43,13 +43,13 @@ const podcastCollection = defineCollection({
 				'Modern Web',
 				'Build IT Better',
 				'JAMhack',
-				'Engineering Leadership',
+				'The Leadership Exchange',
 				'FSJam',
 				'Human Side of Dev',
 			]),
-			link: z.url(),
-			embed: z.url(),
-			source: z.enum(['Podbean', 'Spotify', 'YouTube', 'Website']),
+			link: z.url().optional(),
+			embed: z.url().optional(),
+			source: z.enum(['Apple Podcasts', 'Spotify', 'YouTube']).optional(),
 		}),
 });
 

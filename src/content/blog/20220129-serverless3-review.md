@@ -89,7 +89,7 @@ provider:
   stage: ${opt:stage, "local"}
   region: ${opt:region, "us-east-1"}
   runtime: nodejs14.x
-  profile: ${params:PROFILE}
+  profile: ${param:PROFILE}
 # ...
 ```
 
@@ -128,6 +128,6 @@ This isn't to say they've all been officially upgraded to the latest plugin API 
 
 ## Conclusion
 
-Serverless Framework continues to be my favorite toolchain for building applications utilizing serverless architectures, and I'm really excited to see the developers continue to improve it in meaningful ways. The other changes I haven't covered here are some specific deprecated syntaxes that I think are uncommon. If you need more info on them though, [read the upgrade guide](https://www.serverless.com/framework/docs/guides/upgrading-v3).
+Serverless Framework continues to be my favorite toolchain for building applications utilizing serverless architectures, and I'm really excited to see the developers continue to improve it in meaningful ways. The other changes I haven't covered here are some specific deprecated syntaxes that I think are uncommon. If you need more info on them though, [read the upgrade guide](https://github.com/serverless/serverless/blob/v3/docs/guides/upgrading-v3.md).
 
 I want to send a special thank you to the Serverless Framework team for their hard work and making this great tool even better! You all hit a homerun with this one! 🎉

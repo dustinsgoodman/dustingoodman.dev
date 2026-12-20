@@ -1,4 +1,6 @@
 ---
+import avatarImg from '@/images/assets/avatar.png';
+
 export interface Props {
 	title: string;
 	description: string;
@@ -10,7 +12,7 @@ export interface Props {
 const {
 	title = 'Dustin Goodman: Personal Site',
 	description = 'The personal site of Dustin Goodman',
-	socialImage = 'https://dustingoodman.dev/assets/avatar.png',
+	socialImage = new URL(avatarImg.src, Astro.site).toString(),
 	canonicalUrl = 'https://dustingoodman.dev',
 	redirectUrl,
 } = Astro.props;
