@@ -147,18 +147,4 @@ iframe {
 	@apply mx-auto;
 }
 
-.card-section article {
-	animation: highlight;
-	animation-timeline: view(inline);
-}
-
-@keyframes highlight {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
-}
-
 @tailwind utilities;

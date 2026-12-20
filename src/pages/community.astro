@@ -1,55 +1,123 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/base.astro';
-import { sortCollectionByDateDesc } from '@/utils/date';
-import VideoCard from '@/components/VideoCard.astro';
-import PodcastCard from '@/components/PodcastCard.astro';
-import ConferenceCard from '@/components/ConferenceCard.astro';
+import AppearanceItem from '@/components/AppearanceItem.astro';
+import {
+	appearanceKinds,
+	kindLabels,
+	toAppearances,
+} from '@/utils/appearances';
 
-const videos = (await getCollection('videos')).sort(sortCollectionByDateDesc);
-const podcasts = (await getCollection('podcasts')).sort(
-	sortCollectionByDateDesc
+const appearances = toAppearances(
+	await getCollection('videos'),
+	await getCollection('podcasts'),
+	await getCollection('conferences')
 );
-const conferences = (await getCollection('conferences')).sort(
-	sortCollectionByDateDesc
-);
+const years = [
+	...new Set(appearances.map((a) => a.date.getUTCFullYear())),
+].sort((a, b) => b - a);
+const kindFilters = [
+	{ value: 'all', label: 'All' },
+	...appearanceKinds.map((kind) => ({
+		value: kind,
+		label: `${kindLabels[kind]}s`,
+	})),
+];
 ---
 
 <Layout
-	title="Portfolio | Dustin Goodman"
+	title="Community | Dustin Goodman"
 	description="Dustin around the community"
 >
-	<div class="relative container mx-auto flex flex-col scroll-smooth">
+	<div class="mx-auto max-w-5xl px-4">
 		<h1 class="my-8">My Community Appearances</h1>
-		<section>
-			<h2>Videos</h2>
-			<ul
-				class="card-section m-0 flex list-none flex-nowrap overflow-x-auto pb-10"
-			>
-				{videos.map((video) => <li class="basis-auto px-3">
-					<VideoCard video={video} />
-				</li>)}
-			</ul>
-			<section>
-				<h2>Podcasts</h2>
-				<ul
-					class="card-section m-0 flex list-none flex-nowrap overflow-x-auto pb-10"
+		<div
+			id="appearance-filters"
+			hidden
+			class="flex flex-wrap items-center gap-2"
+		>
+			<div role="group" aria-label="Type" class="flex flex-wrap gap-2">
+				{kindFilters.map(({ value, label }) => <button
+					type="button"
+					data-filter-kind={value}
+					aria-pressed={value === 'all' ? 'true' : 'false'}
+					class="rounded-full border-2 border-black px-3 py-1 text-sm aria-pressed:bg-black aria-pressed:text-blue-100 dark:border-blue-100 dark:aria-pressed:bg-blue-100 dark:aria-pressed:text-blue-900"
 				>
-					{podcasts.map((podcast) => <li class="basis-auto px-3">
-						<PodcastCard podcast={podcast} />
-					</li>)}
-				</ul>
-			</section>
-		</section>
-		<section>
-			<h2>Conferences</h2>
-			<ul
-				class="card-section m-0 flex list-none flex-nowrap overflow-x-auto pb-10"
-			>
-				{conferences.map((conference) => <li class="basis-auto px-3">
-					<ConferenceCard conference={conference} />
-				</li>)}
-			</ul>
-		</section>
+					{label}
+				</button>)}
+			</div>
+			<label class="text-sm sm:ml-auto">
+				Year
+				<select
+					id="appearance-year"
+					class="ml-1 rounded-md border-2 border-black bg-white px-2 py-1 text-gray-900 dark:border-blue-100"
+				>
+					<option value="all">All years</option>
+					{years.map((year) => <option value={year}>{year}</option>)}
+				</select>
+			</label>
+		</div>
+		<p
+			id="appearance-count"
+			aria-live="polite"
+			class="mt-4 text-sm text-gray-600 dark:text-gray-300"
+		>
+			{appearances.length} appearances
+		</p>
+		<div id="appearances">
+			{appearances.map((appearance) => <AppearanceItem
+				appearance={appearance}
+			/>)}
+		</div>
 	</div>
 </Layout>
+
+<script>
+	const filters = document.getElementById('appearance-filters')!;
+	const year = document.getElementById('appearance-year') as HTMLSelectElement;
+	const count = document.getElementById('appearance-count')!;
+	const items = [
+		...document.querySelectorAll<HTMLElement>('#appearances article'),
+	];
+	const kindButtons = [
+		...filters.querySelectorAll<HTMLButtonElement>('[data-filter-kind]'),
+	];
+	let kind = 'all';
+
+	const apply = () => {
+		let shown = 0;
+		for (const item of items) {
+			const visible =
+				(kind === 'all' || item.dataset.kind === kind) &&
+				(year.value === 'all' || item.dataset.year === year.value);
+			item.hidden = !visible;
+			if (visible) shown++;
+		}
+		count.textContent = `${shown} appearance${shown === 1 ? '' : 's'}`;
+	};
+
+	for (const button of kindButtons)
+		button.addEventListener('click', () => {
+			kind = button.dataset.filterKind!;
+			for (const other of kindButtons)
+				other.setAttribute('aria-pressed', String(other === button));
+			apply();
+		});
+	year.addEventListener('change', apply);
+	filters.hidden = false;
+
+	document.getElementById('appearances')!.addEventListener('click', (event) => {
+		const button = (event.target as Element).closest<HTMLButtonElement>(
+			'button[data-embed]'
+		);
+		if (!button) return;
+		const frame = document.createElement('iframe');
+		frame.src = button.dataset.embed!;
+		frame.title = button.dataset.title!;
+		frame.allow =
+			'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+		frame.allowFullscreen = true;
+		frame.className = 'h-full w-full';
+		button.replaceWith(frame);
+	});
+</script>

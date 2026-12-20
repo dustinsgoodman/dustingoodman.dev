@@ -14,7 +14,5 @@
 	"dark /blog/20220420-debugging-serverless-funtions/": {
 		"color-contrast": 9
 	},
-	"dark /community/": {
-		"color-contrast": 33
-	}
+	"dark /community/": {}
 }
