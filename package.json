@@ -17,6 +17,7 @@
 	},
 	"devDependencies": {
 		"@astrojs/compiler-rs": "^0.6.0",
+		"@axe-core/playwright": "^4.14.1",
 		"@playwright/test": "^1.66.1",
 		"@tailwindcss/vite": "^4.3.5",
 		"astro": "^7.5.2",
