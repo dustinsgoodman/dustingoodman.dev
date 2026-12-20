@@ -81,7 +81,12 @@ function serve(root) {
 
 async function capture(context, origin, page) {
 	const tab = await context.newPage();
-	await tab.goto(origin + page, { waitUntil: 'load' });
+	await tab.goto(origin + page, { waitUntil: 'networkidle' });
+	await tab.waitForFunction(() =>
+		[...document.querySelectorAll('astro-island')].every((island) =>
+			island.textContent.trim()
+		)
+	);
 	await tab.addStyleTag({ content: STABILIZE });
 	await tab.evaluate(() => document.fonts.ready);
 	const text = await tab.evaluate(() =>
