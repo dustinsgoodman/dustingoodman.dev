@@ -86,11 +86,11 @@ export const NonNegativeIntResolver = new GraphQLScalarType({
 });
 
 function processValue(value) {
-	const parsedValued = parseInt(value, 10);
-	if (!Number.isInteger(parsedValued)) {
-		throw createGraphQLError(`Value is not an integer: ${parsedValued}`);
+	const parsedValue = parseInt(value, 10);
+	if (!Number.isInteger(parsedValue)) {
+		throw createGraphQLError(`Value is not an integer: ${parsedValue}`);
 	}
-	if (parsedValued < 0) {
+	if (parsedValue < 0) {
 		throw createGraphQLError(`${parsedValue} is less than 0`);
 	}
 	return parsedValue;
@@ -121,6 +121,6 @@ As you can see, we also created a `processValue` function that parsed and valida
 
 ## Conclusion
 
-We now know how to enhance our API schema using custom scalars and how we can create them. Before we go though, The Guild has made an awesome library of reusable scalars called [`graphql-scalars`](https://github.com/Urigo/graphql-scalars). This library has over 50 commonly used custom scalars. When you're first building your GraphQL API, I strongly recommend and encourage you to start with these scalars rather than building your own. Eventually, you may find you want to build your own to handle localization or handle certain cases slightly differently and that's okay! But, when you're first starting out to build your schema, it's faster to just borrow these.
+We now know how to enhance our API schema using custom scalars and how we can create them. Before we go though, The Guild has made an awesome library of reusable scalars called [`graphql-scalars`](https://github.com/graphql-hive/graphql-scalars). This library has over 50 commonly used custom scalars. When you're first building your GraphQL API, I strongly recommend and encourage you to start with these scalars rather than building your own. Eventually, you may find you want to build your own to handle localization or handle certain cases slightly differently and that's okay! But, when you're first starting out to build your schema, it's faster to just borrow these.
 
 Also, not all scalar types need this much validation. These are a tool to help for well-defined, well-structured scalar types. If you're just looking to validate the values of a field, I'd recommend just writing validation code into your resolver and adding a docstring comment on the field so people understand what's expected for that field.

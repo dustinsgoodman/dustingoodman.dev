@@ -11,7 +11,7 @@ description: >
   Throughout the segment, the hosts stress the importance of thoughtful planning in dealing with server components and the need to make intentional decisions to ensure smooth development and prevent performance issues. They also call for transparency and collaboration in the development of these technologies.
 date: 2023-08-07
 podcast: Build IT Better
-link: https://www.youtube.com/watch?v=WEdm5J7QsUE&list=PL_GnFlm_okptWRXF6cu9FxRva--XoxB5g&index=8&t=7s
-embed: https://www.youtube.com/embed/WEdm5J7QsUE?si=LmIFAsLE7fnMN8yE
-source: YouTube
+link: https://podcasts.apple.com/us/podcast/id1659666631?i=1000623693959
+embed: https://embed.podcasts.apple.com/us/podcast/id1659666631?i=1000623693959
+source: Apple Podcasts
 ---

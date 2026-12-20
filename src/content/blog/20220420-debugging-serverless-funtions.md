@@ -64,7 +64,7 @@ export const handler = async () => {
 };
 ```
 
-See the [AWS SDK v3 Docs](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/clients/client-lambda/classes/invokecommand.html) for more details about the API in use. What we're doing is utilizing the `'Event'` invocation type to tell Lambda to just trigger this function and not wait for a response. From [Lambda's docs](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html):
+See the [AWS SDK v3 Docs](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/lambda/command/InvokeCommand/) for more details about the API in use. What we're doing is utilizing the `'Event'` invocation type to tell Lambda to just trigger this function and not wait for a response. From [Lambda's docs](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html):
 
 > Lambda manages the function's asynchronous event queue and attempts to retry on errors. If the function returns an error, Lambda attempts to run it two more times, with a one-minute wait between the first two attempts, and two minutes between the second and third attempts. Function errors include errors returned by the function's code and errors returned by the function's runtime, such as timeouts.
 

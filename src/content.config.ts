@@ -1,5 +1,6 @@
-import { z, defineCollection } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 import { allCategories } from 'src/types/categories';
 
 const blogCollection = defineCollection({
@@ -11,7 +12,7 @@ const blogCollection = defineCollection({
 			date: z.date(),
 			heroImage: image(),
 			alt: z.string(),
-			originalArticle: z.string().url().optional(),
+			originalArticle: z.url().optional(),
 			originalSource: z.enum(['Medium', 'ThisDot']).optional(),
 			tags: z.array(z.enum(allCategories)),
 			redirectUrl: z.string().optional(),
@@ -26,8 +27,8 @@ const videosCollection = defineCollection({
 			description: z.string(),
 			date: z.date(),
 			event: z.string().optional(),
-			link: z.string().url(),
-			embed: z.string().url(),
+			link: z.url(),
+			embed: z.url(),
 		}),
 });
 
@@ -42,13 +43,13 @@ const podcastCollection = defineCollection({
 				'Modern Web',
 				'Build IT Better',
 				'JAMhack',
-				'Engineering Leadership',
+				'The Leadership Exchange',
 				'FSJam',
 				'Human Side of Dev',
 			]),
-			link: z.string().url(),
-			embed: z.string().url(),
-			source: z.enum(['Podbean', 'Spotify', 'YouTube', 'Website']),
+			link: z.url(),
+			embed: z.url(),
+			source: z.enum(['Apple Podcasts', 'Spotify', 'YouTube']),
 		}),
 });
 
@@ -60,7 +61,7 @@ const conferenceCollection = defineCollection({
 			description: z.string(),
 			conference: z.string(),
 			date: z.date(),
-			link: z.string().url(),
+			link: z.url(),
 		}),
 });
 

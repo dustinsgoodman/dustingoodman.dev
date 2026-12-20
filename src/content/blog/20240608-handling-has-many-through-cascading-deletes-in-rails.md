@@ -124,6 +124,6 @@ TRANSACTION (0.1ms)  begin transaction
 
 This is taking all the associated session and speaker records and cleaning them up individually. This is the correct behavior we want and will now let us perform the cascading delete as we want.
 
-An important note to make is that this cascading delete is suboptimal and not a function you want run in a production application. In Rails 6, they introduced the `:destroy_async` option which will allow you to run the dependent destroy in a background job. This will prevent the cascading delete from blocking the main thread and causing performance issues. This is an optimization we should make and demonstrate on the next stream.
+An important note to make is that this cascading delete is suboptimal and not a function you want run in a production application. In Rails 6.1, they introduced the `:destroy_async` option which will allow you to run the dependent destroy in a background job. This will prevent the cascading delete from blocking the main thread and causing performance issues. This is an optimization we should make and demonstrate on the next stream.
 
 This was a tricky problem to debug, and there wasn't much documentation on the subject. I hope this post helps others who run into similar issues. If you have any questions or comments, please feel free to reach out to me on [Twitter](https://twitter.com/dustinsgoodman), [Twitch](https://twitch.tv/dustinsgoodman), or comment in the above video. You can find the [full source available on GitHub](https://github.com/dustinsgoodman/event-platform-rails).

@@ -34,7 +34,7 @@ For each of these archetypes, there is a solution that is arguably more appropri
 
 ![Simple static website architecture diagram showing S3 to Cloudfront connected to a user device](./blog-assets/20221128-static-website-architecture.webp)
 
-Are you building a docs site or a personal blog? Is your content relatively static with low-to-no interactive elements? If yes, I strongly recommend using [Astro](<[https://astro.build/](https://astro.build/)>) or an equivalent framework.
+Are you building a docs site or a personal blog? Is your content relatively static with low-to-no interactive elements? If yes, I strongly recommend using [Astro](https://astro.build/) or an equivalent framework.
 
 ### What is Astro?
 
@@ -50,7 +50,7 @@ Astro also is a winner in my book because they have first-class markdown and MDX
 
 ![Excerpt from Astro docs talking about how they aren't the best use case for applications](./blog-assets/20221128-astro-use-case.webp)
 
-[Astro admits this themself](<[https://docs.astro.build/en/concepts/why-astro/#content-focused](https://docs.astro.build/en/concepts/why-astro/#content-focused)>) that there are use cases that maybe they aren’t the best at and that’s okay! This is part of why I recommend them and prioritize them for this type of project. My website is built on Astro and I’ll say the development experience has been superb. That being said, if you’re starting to add features like CTAs to capture consumer information that sends out emails or other needs to interact with other services, this type of tech maybe isn’t for you. Of course, you can use web APIs to send requests to a server or serverless functions but there are better options for this use case that require less tech.
+[Astro admits this themself](https://docs.astro.build/en/concepts/why-astro/#content-focused) that there are use cases that maybe they aren’t the best at and that’s okay! This is part of why I recommend them and prioritize them for this type of project. My website is built on Astro and I’ll say the development experience has been superb. That being said, if you’re starting to add features like CTAs to capture consumer information that sends out emails or other needs to interact with other services, this type of tech maybe isn’t for you. Of course, you can use web APIs to send requests to a server or serverless functions but there are better options for this use case that require less tech.
 
 ![Architecture diagram demonstrating how to achieve dynamic sites with Astro by introducing a separate API stack](./blog-assets/20221128-separate-architectures-design.webp)
 
@@ -87,7 +87,7 @@ I will also note in the case of Remix, they were just acquired by Shopify to enh
 
 ### Why not use these tools for blogs and docs sites?
 
-![Violet from Willy Wonka getting bloated just like apps do using the wrong tool](https://media.tenor.com/ce2n2yhf6TsAAAAM/violet-beauregarde-blueberry-inflation.gif)
+![Violet from Willy Wonka getting bloated just like apps do using the wrong tool](./blog-assets/20221128-violet-blueberry.gif)
 
 Frankly, you can and you wouldn’t be wrong to do so. They provide a lot of the same function but there’s some gotchas with each.
 
