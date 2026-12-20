@@ -1,0 +1,20 @@
+{
+	"light /": {},
+	"light /about/": {},
+	"light /blog/": {},
+	"light /blog/20220420-debugging-serverless-funtions/": {
+		"color-contrast": 9
+	},
+	"light /community/": {
+		"color-contrast": 32
+	},
+	"dark /": {},
+	"dark /about/": {},
+	"dark /blog/": {},
+	"dark /blog/20220420-debugging-serverless-funtions/": {
+		"color-contrast": 9
+	},
+	"dark /community/": {
+		"color-contrast": 32
+	}
+}
