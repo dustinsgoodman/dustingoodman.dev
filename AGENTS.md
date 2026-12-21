@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 - Run `pnpm verify` before every commit (pnpm 12 through Corepack; pnpm settings live in `pnpm-workspace.yaml`, not `package.json` or `.npmrc`). It type-checks, lints (oxlint), checks formatting (oxfmt), builds and audits dependencies. CI also checks every internal link and anchor in the build with lychee.
 - Netlify builds a deploy preview for every PR. Check it there; production is dustingoodman.dev.
