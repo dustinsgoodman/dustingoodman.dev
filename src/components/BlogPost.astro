@@ -8,14 +8,14 @@ export interface Props {
 }
 
 const { post } = Astro.props;
-const { title, date, heroImage, tags } = post.data;
+const { title, date, heroImage, heroAlt, tags } = post.data;
 ---
 
 <article class="mx-auto max-w-[80ch]">
 	<Image
 		class="object-contain"
 		src={heroImage}
-		alt=""
+		alt={heroAlt ?? title}
 		transition:name=`blog-image-${post.id}`
 	/>
 	<h1 class="mb-2 px-4 text-center text-4xl">{title}</h1>

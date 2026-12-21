@@ -12,7 +12,7 @@ const { title, date, description, link, embed, source, podcast } = entry.data;
 ---
 
 <article
-	class="flex h-full w-[90svw] flex-col rounded-lg border bg-white text-gray-900 shadow-xs hover:bg-slate-100 sm:w-[50vw] lg:w-[33.33vw] lg:max-w-screen-sm"
+	class="flex h-full w-[90svw] flex-col rounded-lg border bg-white text-gray-900 shadow-xs hover:bg-slate-100 sm:w-[50vw] lg:w-[33.33vw] lg:max-w-screen-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800"
 >
 	<div class="flex flex-col space-y-1.5 p-6">
 		<iframe
@@ -34,12 +34,12 @@ const { title, date, description, link, embed, source, podcast } = entry.data;
 		></iframe>
 	</div>
 	<div class="px-6 pb-6">
-		<p class="text-sm text-gray-500">
+		<p class="text-sm text-gray-600 dark:text-gray-300">
 			{formatDate(date)}
 			{podcast && <Fragment>- {podcast}</Fragment>}
 		</p>
 		<h3 class="my-2 text-xl font-semibold">{title}</h3>
-		<p class="text-gray-700">
+		<p class="text-gray-700 dark:text-gray-200">
 			<ShowMore text={description} client:only="react" />
 		</p>
 	</div>
