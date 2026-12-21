@@ -47,7 +47,7 @@ const { page, category } = Astro.props;
 
 <Layout
 	title={`Blog - ${category} | Dustin Goodman`}
-	description="Learn from Dustin Goodman's blog"
+	description={`Everything I've written about ${category}, newest first.`}
 >
 	<BlogIndex page={page} category={category} />
 </Layout>
