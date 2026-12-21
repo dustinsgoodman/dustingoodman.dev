@@ -41,6 +41,18 @@ export default defineConfig({
 		syntaxHighlight: 'shiki',
 		shikiConfig: {
 			theme: 'github-dark-dimmed',
+			transformers: [
+				{
+					// The theme's comment grey is 3.9:1 on its background; WCAG AA needs 4.5:1.
+					name: 'comment-contrast',
+					span(node) {
+						const { style } = node.properties;
+						if (typeof style === 'string') {
+							node.properties.style = style.replace('#768390', '#83909D');
+						}
+					},
+				},
+			],
 		},
 		processor: unified({
 			rehypePlugins: [
