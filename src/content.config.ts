@@ -11,6 +11,7 @@ const blogCollection = defineCollection({
 			description: z.string(), // set max length,
 			date: z.date(),
 			heroImage: image(),
+			heroAlt: z.string().optional(),
 			alt: z.string(),
 			originalArticle: z.url().optional(),
 			originalSource: z.enum(['Medium', 'ThisDot']).optional(),
