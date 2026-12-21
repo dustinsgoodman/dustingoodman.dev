@@ -31,6 +31,58 @@ const roles = [
 	{ icon: MicIcon, label: 'Speaker' },
 	{ icon: PencilIcon, label: 'Writer' },
 ];
+const career = [
+	{
+		company: 'ClickUp',
+		roles: [
+			{ title: 'Senior Engineering Manager', start: '2026-02', end: '2026-12' },
+			{ title: 'Engineering Manager', start: '2025-02', end: '2026-02' },
+			{
+				title: 'Staff Frontend Engineer, Chat',
+				start: '2024-09',
+				end: '2025-02',
+			},
+		],
+	},
+	{
+		company: 'This Dot Labs',
+		roles: [{ title: 'Engineering Manager', start: '2021-01', end: '2024-08' }],
+	},
+	{
+		company: "Players' Lounge",
+		roles: [{ title: 'Senior Engineer', start: '2020-04', end: '2021-01' }],
+	},
+	{
+		company: 'smash.gg',
+		roles: [
+			{ title: 'Engineering Manager', start: '2019-12', end: '2020-04' },
+			{ title: 'Senior Software Engineer', start: '2018-01', end: '2019-12' },
+		],
+	},
+	{
+		company: 'Springbot',
+		roles: [
+			{ title: 'Senior Software Engineer', start: '2014-03', end: '2018-01' },
+		],
+	},
+	{
+		company: 'InpharmD',
+		roles: [{ title: 'Software Consultant', start: '2014-02', end: '2015-10' }],
+	},
+	{
+		company: 'Clickscape',
+		roles: [
+			{ title: 'Software Engineer', start: '2013-08', end: '2014-02' },
+			{ title: 'Software Intern', start: '2012-06', end: '2013-08' },
+		],
+	},
+];
+const monthYear = (yearMonth: string) =>
+	new Date(`${yearMonth}-01T00:00:00Z`).toLocaleDateString('en-US', {
+		month: 'short',
+		year: 'numeric',
+		timeZone: 'UTC',
+	});
 const linkedIn = socialLinks.find(({ label }) => label.includes('LinkedIn'))!;
 ---
 
@@ -100,6 +152,31 @@ const linkedIn = socialLinks.find(({ label }) => label.includes('LinkedIn'))!;
 				</dd>
 			</div>)}
 		</dl>
+	</section>
+	<section class="mx-auto box-border max-w-3xl px-4 py-8">
+		<h2 class="mb-6 text-center text-xl font-bold uppercase">Career</h2>
+		<ol class="ml-0 list-none border-l-2 border-blue-300 dark:border-slate-700">
+			{career.map(({ company, roles }) => <li
+				class="relative mb-6 pl-6 last:mb-0"
+			>
+				<span
+					aria-hidden="true"
+					class="absolute top-2 -left-[7px] h-3 w-3 rounded-full bg-blue-600 dark:bg-blue-200"
+				></span>
+				<h3 class="my-0 text-lg font-bold">{company}</h3>
+				<ul class="ml-0 list-none">
+					{roles.map(({ title, start, end }) => <li
+						class="mb-1 flex flex-col sm:mb-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-4"
+					>
+						<span>{title}</span>
+						<span class="text-sm text-gray-700 dark:text-gray-300">
+							<time datetime={start}>{monthYear(start)}</time> –
+							<time datetime={end}>{monthYear(end)}</time>
+						</span>
+					</li>)}
+				</ul>
+			</li>)}
+		</ol>
 	</section>
 	<section
 		class="mx-auto box-border flex max-w-5xl flex-col items-center px-4 py-8 text-center"
