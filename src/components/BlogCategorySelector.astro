@@ -6,16 +6,31 @@ export type Props = {
 };
 
 const { activeCategory } = Astro.props;
-const visibleCategories = allCategories.filter(
-	(category) => category !== activeCategory
-);
+const topics = [
+	{ label: 'All', href: '/blog/', active: !activeCategory },
+	...allCategories.map((category) => ({
+		label: category,
+		href: `/blog/${category}`,
+		active: category === activeCategory,
+	})),
+];
 ---
 
-<div class="flex flex-wrap items-start justify-center">
-	{visibleCategories.map((category) => <a
-		href={`/blog/${category}`}
-		class="m-2 rounded-sm bg-black p-2 text-blue-100 hover:text-blue-300 dark:bg-blue-100 dark:text-blue-900"
+<nav aria-label="Blog topics" class="w-full">
+	<div
+		class="flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 py-2 sm:flex-wrap sm:justify-center sm:overflow-visible"
 	>
-		{category}
-	</a>)}
-</div>
+		{topics.map((topic) => <a
+			href={topic.href}
+			aria-current={topic.active ? 'page' : undefined}
+			class:list={[
+				'shrink-0 snap-start rounded-full border-2 px-3 py-1 text-sm whitespace-nowrap',
+				topic.active
+					? 'border-black bg-black text-blue-100 dark:border-blue-100 dark:bg-blue-100 dark:text-blue-900'
+					: 'border-black text-gray-900 hover:bg-black hover:text-blue-100 dark:border-blue-100 dark:text-blue-100 dark:hover:bg-blue-100 dark:hover:text-blue-900',
+			]}
+		>
+			{topic.label}
+		</a>)}
+	</div>
+</nav>
