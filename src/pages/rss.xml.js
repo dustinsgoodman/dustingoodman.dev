@@ -18,6 +18,8 @@ export async function GET(context) {
 			const html = await container.renderToString(Content);
 			const content = sanitizeHtml(html, {
 				allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img']),
+				exclusiveFilter: (frame) =>
+					frame.tag === 'a' && frame.attribs.class === 'heading-anchor',
 				transformTags: {
 					a: absolutize('href', context.site),
 					img: absolutize('src', context.site),

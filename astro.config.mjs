@@ -78,7 +78,13 @@ export default defineConfig({
 				[
 					rehypeAutolinkHeadings,
 					{
-						behavior: 'wrap',
+						behavior: 'append',
+						properties: {
+							className: ['heading-anchor'],
+							ariaHidden: 'true',
+							tabIndex: -1,
+						},
+						content: { type: 'text', value: '#' },
 					},
 				],
 				[
