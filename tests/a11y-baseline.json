@@ -2,15 +2,11 @@
 	"light /": {},
 	"light /about/": {},
 	"light /blog/": {},
-	"light /blog/20220420-debugging-serverless-funtions/": {
-		"color-contrast": 9
-	},
+	"light /blog/20220420-debugging-serverless-funtions/": {},
 	"light /community/": {},
 	"dark /": {},
 	"dark /about/": {},
 	"dark /blog/": {},
-	"dark /blog/20220420-debugging-serverless-funtions/": {
-		"color-contrast": 9
-	},
+	"dark /blog/20220420-debugging-serverless-funtions/": {},
 	"dark /community/": {}
 }
