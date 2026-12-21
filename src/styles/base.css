@@ -99,6 +99,14 @@ a {
 	@apply underline;
 }
 
+.post-content .heading-anchor {
+	@apply ml-2 text-gray-400 no-underline opacity-0 transition-opacity;
+}
+
+.post-content :is(h2, h3, h4):hover .heading-anchor {
+	@apply opacity-100;
+}
+
 p {
 	@apply mb-4 block;
 	line-height: var(--leading-relaxed);
