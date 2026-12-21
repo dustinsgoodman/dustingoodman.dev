@@ -9,6 +9,10 @@ updates:
     # pnpm refuses packages published less than a day ago.
     cooldown:
       default-days: 2
+    # astro check does not support TypeScript 7 yet.
+    ignore:
+      - dependency-name: 'typescript'
+        versions: ['>=7.0.0']
     groups:
       astro:
         patterns:
