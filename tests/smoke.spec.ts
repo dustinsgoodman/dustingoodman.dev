@@ -1,9 +1,12 @@
 import { expect, test } from '@playwright/test';
 import config from '../astro.config.mjs';
 
-test.beforeEach(async ({ page }) => {
-	await page.route(/googletagmanager\.com|google-analytics\.com/, (route) =>
-		route.abort()
+// Only the site itself is under test. Analytics, tweets, players and Netlify's
+// preview toolbar can hang and keep a page from finishing loading.
+test.beforeEach(async ({ page, baseURL }) => {
+	const origin = new URL(baseURL ?? '').origin;
+	await page.route('**/*', (route) =>
+		route.request().url().startsWith(origin) ? route.continue() : route.abort()
 	);
 });
 
