@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/base.astro';
+import headshotImg from '@/images/assets/headshot.jpg';
+import { socialLinks } from '@/utils/constants';
+import { sortCollectionByDateDesc } from '@/utils/date';
+
+const talks = (await getCollection('conferences')).sort(
+	sortCollectionByDateDesc
+);
+const linkedIn = socialLinks.find(({ label }) => label.includes('LinkedIn'))!;
+const bio =
+	"Dustin Goodman is an engineering leader, writer, speaker, husband, and dog dad with over a decade of experience. Most recently, he was a Senior Engineering Manager at ClickUp, leading the Chat and Tasks teams, with a focus on building and growing teams that deliver quality user experiences while fostering a culture of growth, empathy, and mentorship. Dustin can be found around the web sharing his expertise in software engineering and helping to bolster the community as best he can. He's spoken at conferences, meetups, and podcasts on engineering leadership, React, GraphQL, Angular and Serverless topics. He runs a weekly stream on Thursday nights with a focus on learning and mentorship.";
+---
+
+<Layout
+	title="Speaking | Dustin Goodman"
+	description="Speaker information for event organizers: past talks, bio and headshot for Dustin Goodman."
+>
+	<div class="mx-auto box-border max-w-4xl px-4">
+		<h1 class="mt-8 mb-2">Speaking</h1>
+		<p class="text-lg">
+			I speak at conferences, meetups and on podcasts about engineering
+			leadership, React, GraphQL and serverless. This page has what event
+			organizers usually ask for.
+		</p>
+
+		<section class="mt-10">
+			<h2 class="text-2xl">Past conference talks</h2>
+			<ul class="ml-0 list-none">
+				{talks.map(({ data }) => <li
+					class="mb-0 flex flex-wrap items-baseline justify-between gap-x-4 border-b border-blue-200 py-3 dark:border-gray-700"
+				>
+					<a href={data.link} target="_blank" class="font-semibold underline">
+						{data.title}
+					</a>
+					<span class="text-sm text-gray-700 dark:text-gray-300">
+						{data.conference}
+					</span>
+				</li>)}
+			</ul>
+			<p class="mt-4">
+				Recordings, podcasts and videos are on the
+				<a href="/talks/" class="underline">Talks page</a>.
+			</p>
+		</section>
+
+		<section class="mt-10">
+			<h2 class="text-2xl">Bio</h2>
+			<div class="box-border rounded-xl bg-white p-6 dark:bg-black">
+				<p id="speaker-bio" class="mb-4">{bio}</p>
+				<button
+					type="button"
+					id="copy-bio"
+					class="rounded-md border-2 border-blue-600 px-3 py-1 text-sm font-medium text-blue-800 hover:bg-blue-100 dark:border-blue-100 dark:text-blue-100 dark:hover:bg-slate-800"
+				>
+					Copy bio
+				</button>
+			</div>
+		</section>
+
+		<section class="mt-10">
+			<h2 class="text-2xl">Headshot</h2>
+			<div class="flex flex-col items-start gap-4 sm:flex-row sm:items-end">
+				<Image
+					src={headshotImg}
+					alt="Dustin Goodman headshot"
+					width={240}
+					class="m-0 w-60 rounded-xl"
+				/>
+				<a
+					href={headshotImg.src}
+					download="dustin-goodman-headshot.jpg"
+					class="rounded-md border-2 border-blue-600 px-3 py-1 text-sm font-medium text-blue-800 hover:bg-blue-100 hover:no-underline dark:border-blue-100 dark:text-blue-100 dark:hover:bg-slate-800"
+				>
+					Download full size ({headshotImg.width}×{headshotImg.height})
+				</a>
+			</div>
+		</section>
+
+		<section class="mt-10 mb-12">
+			<h2 class="text-2xl">Invite me to speak</h2>
+			<p>The best way to reach me is a message on LinkedIn.</p>
+			<a
+				href={linkedIn.href}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-block rounded-md border-2 border-blue-600 bg-blue-600 px-4 py-2 font-medium text-white hover:border-blue-800 hover:bg-blue-800 hover:text-white hover:no-underline dark:border-blue-100 dark:bg-blue-100 dark:text-slate-900 dark:hover:bg-blue-200"
+			>
+				Message me on LinkedIn
+			</a>
+		</section>
+	</div>
+</Layout>
+
+<script>
+	const button = document.getElementById('copy-bio')!;
+	button.addEventListener('click', async () => {
+		await navigator.clipboard.writeText(
+			document.getElementById('speaker-bio')!.textContent!.trim()
+		);
+		button.textContent = 'Bio copied';
+		setTimeout(() => (button.textContent = 'Copy bio'), 1500);
+	});
+</script>

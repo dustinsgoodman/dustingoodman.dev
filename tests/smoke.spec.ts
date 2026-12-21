@@ -99,6 +99,19 @@ test('talk players load only when played', async ({ page }) => {
 	);
 });
 
+test('speaking page copies the bio', async ({ page, context }) => {
+	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+	await page.goto('/talks/');
+	await page
+		.getByRole('link', { name: 'Speaker info, bio and headshot' })
+		.click();
+	await expect(page).toHaveURL(/\/speaking\/$/);
+	await page.getByRole('button', { name: 'Copy bio' }).click();
+	await expect(page.getByRole('button', { name: 'Bio copied' })).toBeVisible();
+	const copied = await page.evaluate(() => navigator.clipboard.readText());
+	expect(copied).toBe((await page.locator('#speaker-bio').innerText()).trim());
+});
+
 test('code block copy button copies the code', async ({ page, context }) => {
 	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
 	await page.goto('/blog/20220420-debugging-serverless-funtions/');

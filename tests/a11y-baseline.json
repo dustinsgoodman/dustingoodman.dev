@@ -4,9 +4,11 @@
 	"light /blog/": {},
 	"light /blog/20220420-debugging-serverless-funtions/": {},
 	"light /talks/": {},
+	"light /speaking/": {},
 	"dark /": {},
 	"dark /about/": {},
 	"dark /blog/": {},
 	"dark /blog/20220420-debugging-serverless-funtions/": {},
-	"dark /talks/": {}
+	"dark /talks/": {},
+	"dark /speaking/": {}
 }
