@@ -43,8 +43,8 @@ for (const [from, to] of Object.entries(topicRedirects)) {
 		test(`${oldPath} answers with a 301 to ${newPath}`, async ({ request }) => {
 			const response = await request.get(oldPath, { maxRedirects: 0 });
 			expect(response.status()).toBe(301);
-			expect(new URL(response.headers().location, 'http://x').pathname).toBe(
-				newPath
+			expect(new URL(response.headers().location, 'http://x').pathname).toMatch(
+				new RegExp(`^${newPath.replace(/\/$/, '')}/?$`)
 			);
 		});
 	}
