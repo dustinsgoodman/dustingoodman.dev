@@ -16,6 +16,10 @@ const appearances = toAppearances(
 const years = [
 	...new Set(appearances.map((a) => a.date.getUTCFullYear())),
 ].sort((a, b) => b - a);
+const byYear = years.map((year) => ({
+	year,
+	items: appearances.filter((a) => a.date.getUTCFullYear() === year),
+}));
 const kindFilters = [
 	{ value: 'all', label: 'All' },
 	...appearanceKinds.map((kind) => ({
@@ -65,9 +69,14 @@ const kindFilters = [
 			{appearances.length} appearances
 		</p>
 		<div id="appearances">
-			{appearances.map((appearance) => <AppearanceItem
-				appearance={appearance}
-			/>)}
+			{byYear.map(({ year, items }) => <section data-year-group={year}>
+				<h2
+					class="sticky top-[81px] z-10 mt-8 mb-0 bg-blue-100 py-2 text-2xl dark:bg-slate-900"
+				>
+					{year}
+				</h2>
+				{items.map((appearance) => <AppearanceItem appearance={appearance} />)}
+			</section>)}
 		</div>
 	</div>
 </Layout>
@@ -82,7 +91,22 @@ const kindFilters = [
 	const kindButtons = [
 		...filters.querySelectorAll<HTMLButtonElement>('[data-filter-kind]'),
 	];
+	const groups = [
+		...document.querySelectorAll<HTMLElement>('#appearances [data-year-group]'),
+	];
 	let kind = 'all';
+
+	// YouTube answers a missing or private video with a 120×90 grey image.
+	for (const img of document.querySelectorAll<HTMLImageElement>(
+		'img[data-thumbnail]'
+	)) {
+		const check = () => {
+			if (img.naturalWidth <= 120) img.remove();
+		};
+		if (img.complete) check();
+		else img.addEventListener('load', check);
+		img.addEventListener('error', () => img.remove());
+	}
 
 	const apply = () => {
 		let shown = 0;
@@ -94,6 +118,8 @@ const kindFilters = [
 			if (visible) shown++;
 		}
 		count.textContent = `${shown} appearance${shown === 1 ? '' : 's'}`;
+		for (const group of groups)
+			group.hidden = !group.querySelector('article:not([hidden])');
 	};
 
 	for (const button of kindButtons)
