@@ -32,7 +32,7 @@ const {
 				data-embed={embed}
 				data-title={title}
 				aria-label={`Play “${title}”`}
-				class="group relative flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-600 to-blue-900 text-white"
+				class="group relative box-border flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-600 to-blue-900 text-white"
 			>
 				{thumbnail && <img
 					src={thumbnail}
@@ -48,7 +48,7 @@ const {
 			</button>
 		) : (
 			<div
-				class="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-300 to-slate-400 p-4 text-center text-lg font-semibold text-gray-900"
+				class="box-border flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-300 to-slate-400 p-4 text-center text-lg font-semibold text-gray-900"
 			>
 				{venue}
 			</div>
