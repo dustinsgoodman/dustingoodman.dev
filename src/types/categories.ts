@@ -1,4 +1,5 @@
 export const allCategories = [
+	'Agentic Workflows',
 	'Angular',
 	'Architecture',
 	'AWS',
