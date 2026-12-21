@@ -2,17 +2,22 @@
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import Layout from '@/layouts/base.astro';
 import BlogPost from '@/components/BlogPost.astro';
+import { sortCollectionByDateDesc } from '@/utils/date';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog');
+	const posts = (await getCollection('blog')).sort(sortCollectionByDateDesc);
+	const onSite = posts.filter(
+		(post) => !post.data.originalArticle && !post.data.redirectUrl
+	);
 
 	return posts.map((post) => {
+		const index = onSite.indexOf(post);
 		return {
-			params: {
-				id: post.id,
-			},
+			params: { id: post.id },
 			props: {
 				post,
+				newer: index > 0 ? onSite[index - 1] : undefined,
+				older: index >= 0 ? onSite[index + 1] : undefined,
 			},
 		};
 	});
@@ -20,9 +25,15 @@ export async function getStaticPaths() {
 
 interface Props {
 	post: CollectionEntry<'blog'>;
+	newer?: CollectionEntry<'blog'>;
+	older?: CollectionEntry<'blog'>;
 }
 
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
+const readingMinutes = Math.max(
+	1,
+	Math.round((post.body ?? '').split(/\s+/).length / 230)
+);
 const { title, description, date, heroImage, redirectUrl, originalArticle } =
 	post.data;
 const canonicalUrl =
@@ -41,7 +52,12 @@ const { Content } = await render(post);
 	type="article"
 	publishedTime={date}
 >
-	<BlogPost post={post}>
+	<BlogPost
+		post={post}
+		readingMinutes={readingMinutes}
+		newer={newer}
+		older={older}
+	>
 		<Content />
 	</BlogPost>
 	<script>
