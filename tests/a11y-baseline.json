@@ -5,9 +5,7 @@
 	"light /blog/20220420-debugging-serverless-funtions/": {
 		"color-contrast": 9
 	},
-	"light /community/": {
-		"color-contrast": 33
-	},
+	"light /community/": {},
 	"dark /": {},
 	"dark /about/": {},
 	"dark /blog/": {},
