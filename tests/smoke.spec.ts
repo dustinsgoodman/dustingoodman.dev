@@ -54,6 +54,48 @@ test('"Read more" expands a community card', async ({ page }) => {
 	expect((await card.innerText()).length).toBeGreaterThan(before);
 });
 
+test('community filters by type and year', async ({ page }) => {
+	await page.goto('/community/');
+	const items = page.locator('#appearances article');
+	const total = await items.count();
+
+	await page.getByRole('button', { name: 'Podcasts', exact: true }).click();
+	const podcasts = page.locator('#appearances article:visible');
+	await expect(podcasts.first()).toBeVisible();
+	expect(await podcasts.count()).toBeLessThan(total);
+	for (const kind of await podcasts.evaluateAll((all) =>
+		all.map((item) => (item as HTMLElement).dataset.kind)
+	))
+		expect(kind).toBe('podcast');
+
+	await page.getByRole('button', { name: 'All', exact: true }).click();
+	await page.getByLabel('Year').selectOption('2021');
+	for (const year of await page
+		.locator('#appearances article:visible')
+		.evaluateAll((all) =>
+			all.map((item) => (item as HTMLElement).dataset.year)
+		))
+		expect(year).toBe('2021');
+	await expect(page.locator('#appearance-count')).toHaveText(
+		new RegExp(
+			`^${await page.locator('#appearances article:visible').count()} appearance`
+		)
+	);
+});
+
+test('community players load only when played', async ({ page }) => {
+	await page.goto('/community/');
+	await expect(page.locator('#appearances iframe')).toHaveCount(0);
+	const play = page.getByRole('button', { name: /^Play/ }).first();
+	const title = await play.getAttribute('data-title');
+	await play.click();
+	await expect(page.locator('#appearances iframe')).toHaveCount(1);
+	await expect(page.locator('#appearances iframe')).toHaveAttribute(
+		'title',
+		title!
+	);
+});
+
 test('code block copy button copies the code', async ({ page, context }) => {
 	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
 	await page.goto('/blog/20220420-debugging-serverless-funtions/');
