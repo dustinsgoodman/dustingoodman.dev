@@ -13,10 +13,21 @@ export interface Props {
 	socialImage?: string;
 	canonicalUrl?: string;
 	redirectUrl?: string;
+	type?: 'website' | 'article';
+	publishedTime?: Date;
+	noindex?: boolean;
 }
 
-const { title, description, socialImage, canonicalUrl, redirectUrl } =
-	Astro.props;
+const {
+	title,
+	description,
+	socialImage,
+	canonicalUrl,
+	redirectUrl,
+	type,
+	publishedTime,
+	noindex,
+} = Astro.props;
 ---
 
 <html lang="en">
@@ -27,6 +38,9 @@ const { title, description, socialImage, canonicalUrl, redirectUrl } =
 			socialImage={socialImage}
 			canonicalUrl={canonicalUrl}
 			redirectUrl={redirectUrl}
+			type={type}
+			publishedTime={publishedTime}
+			noindex={noindex}
 		/>
 		<ClientRouter />
 		<link rel="sitemap" href="/sitemap-index.xml" />
