@@ -16,6 +16,7 @@ const redirects = {
 		'/blog/20220414-serverless-template-announcement',
 	'/blog/202040506-thoughts-on-the-future-of-http-apis':
 		'/blog/20240506-thoughts-on-the-future-of-http-apis',
+	'/community': '/talks',
 };
 
 // Astro writes each redirect as an HTML page with a meta refresh. Netlify

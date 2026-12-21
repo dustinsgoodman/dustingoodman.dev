@@ -39,12 +39,12 @@ test('mobile menu opens with the navigation links', async ({ page }) => {
 
 	await page.getByRole('button', { name: 'Open navigation menu' }).click();
 	await expect(menu).toBeVisible();
-	await menu.getByRole('link', { name: 'Community' }).click();
-	await expect(page).toHaveURL(/\/community\/?$/);
+	await menu.getByRole('link', { name: 'Talks' }).click();
+	await expect(page).toHaveURL(/\/talks\/?$/);
 });
 
-test('"Read more" expands a community card', async ({ page }) => {
-	await page.goto('/community/');
+test('"Read more" expands a talk card', async ({ page }) => {
+	await page.goto('/talks/');
 	const cards = page.locator('article');
 	const index = await cards.evaluateAll((all) =>
 		all.findIndex((card) => card.textContent?.includes('Read more'))
@@ -57,8 +57,8 @@ test('"Read more" expands a community card', async ({ page }) => {
 	expect((await card.innerText()).length).toBeGreaterThan(before);
 });
 
-test('community filters by type and year', async ({ page }) => {
-	await page.goto('/community/');
+test('talks filter by type and year', async ({ page }) => {
+	await page.goto('/talks/');
 	const items = page.locator('#appearances article');
 	const total = await items.count();
 
@@ -86,8 +86,8 @@ test('community filters by type and year', async ({ page }) => {
 	);
 });
 
-test('community players load only when played', async ({ page }) => {
-	await page.goto('/community/');
+test('talk players load only when played', async ({ page }) => {
+	await page.goto('/talks/');
 	await expect(page.locator('#appearances iframe')).toHaveCount(0);
 	const play = page.getByRole('button', { name: /^Play/ }).first();
 	const title = await play.getAttribute('data-title');

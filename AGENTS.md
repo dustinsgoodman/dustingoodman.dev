@@ -4,7 +4,7 @@
 - Netlify builds a deploy preview for every PR. Check it there; production is dustingoodman.dev.
 - Experimental designs that change the experience (a new layout, a redesign, visuals or copy an agent chose) need Dustin's review before they ship. Changes with clear, measurable success criteria (a requested reordering, new filter options, a contrast fix for accessibility) ship on evidence: before/after screenshots in the PR and clean CI. Dependency upgrades must keep the site looking the same: compare against a build of `main`.
 - Content in `src/content` is Dustin's own writing. Fix typos, dates and dead links; raise factual disagreements as issues instead of rewriting claims.
-- Community entries whose recording went private keep their original links.
+- Talks page entries whose recording went private keep their original links.
 - Every PR gets a `compare-builds` comment: page text and screenshots against the base branch. To run it locally, build both branches and run `pnpm compare <base dist> <head dist> <out dir>`. Read it before calling a change visually safe.
 - Smoke tests in `tests/` cover the theme toggle, mobile menu, "Read more", copy button, redirects and 404. `pnpm test:smoke` runs them on the local build; CI runs them against the Netlify deploy preview. Run `pnpm exec playwright install chromium` once first.
 - A weekly workflow checks external links (lychee, `lychee.toml`) and recordings (`scripts/check-media.mjs`), and keeps one `link-check` issue open while anything fails. Recordings Dustin keeps linking to although they are down are listed in `KNOWN_DOWN` in that script.

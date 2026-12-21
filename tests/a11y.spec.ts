@@ -17,7 +17,7 @@ const PAGES = [
 	'/about/',
 	'/blog/',
 	'/blog/20220420-debugging-serverless-funtions/',
-	'/community/',
+	'/talks/',
 ];
 
 test.describe.configure({ mode: 'serial' });

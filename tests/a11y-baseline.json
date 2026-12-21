@@ -5,12 +5,12 @@
 	"light /blog/20220420-debugging-serverless-funtions/": {
 		"color-contrast": 9
 	},
-	"light /community/": {},
+	"light /talks/": {},
 	"dark /": {},
 	"dark /about/": {},
 	"dark /blog/": {},
 	"dark /blog/20220420-debugging-serverless-funtions/": {
 		"color-contrast": 9
 	},
-	"dark /community/": {}
+	"dark /talks/": {}
 }
