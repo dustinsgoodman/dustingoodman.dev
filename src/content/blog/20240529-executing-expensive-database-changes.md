@@ -49,7 +49,7 @@ Now with this, you can run your query and see how it performs. If it's still slo
 
 Now, it's time to roll out your changes. Before the change is deployed, ensure that you have a rollback plan in place. This could be as simple as a script that removes the index you added. This is important because if the query doesn't perform as expected, you can quickly revert the change.
 
-You'll want to apply your indexes in the background. Most databases offer this feature, but it's important to understand how it works. For example, in MongoDB, you can add an index in the background, but it will still lock the table for writes. This is important to understand because if you have a high write volume, you could potentially lock up your database. Having analytics available to understand when your site is under low volume can help you understand when the best time to apply the index is given these other constraints.
+You'll want to apply your indexes in the background. Most databases offer this feature, but it's important to understand how it works. For example, in MongoDB versions before 4.2, you can add an index in the background, but it will still lock the table for writes. This is important to understand because if you have a high write volume, you could potentially lock up your database. Having analytics available to understand when your site is under low volume can help you understand when the best time to apply the index is given these other constraints.
 
 After the index is in place, you can roll out your code changes and start leveraging the new query. Be sure to monitor your database performance after the change is rolled out to ensure that the change is having the desired effect.
 
