@@ -79,7 +79,7 @@ TRANSACTION (0.1ms)  begin transaction
 TRANSACTION (0.0ms)  rollback transaction
 ```
 
-As you can see, the delete query is trying to delete all `EventSessionSpeakers` where the `event_session_speakers` column is `NULL`. This is because the `EventSession` and `EventSpeaker` models are trying to delete their associated `EventSessionSpeakers` records. However, the `EventSessionSpeaker` model is trying to delete the record _twice_ because it is associated with both the `EventSession` and `EventSpeaker` models. This is why the `event_session_speakers` column is `NULL` in the query and making the query invalid.
+As you can see, the delete query is filtering on a column with no name. `dependent: :destroy` loads each `EventSessionSpeaker` and deletes it by its primary key, but `event_session_speakers` was created with `id: false`, so the model has no primary key and Rails has nothing to put in the `WHERE` clause.
 
 To fix this, we need to update the `dependent` option on the `EventSession` and `EventSpeaker` models. We need to change the `dependent` option to `:delete_all`. This will delete the associated records when the parent record is deleted **without running any associated callback**. This will prevent the duplicated deletions by letting `EventSession` and `EventSpeaker` handle their cleanup individually. So, we updated our models to be:
 
