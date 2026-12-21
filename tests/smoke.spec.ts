@@ -79,6 +79,9 @@ test('talks filter by type and year', async ({ page }) => {
 			all.map((item) => (item as HTMLElement).dataset.year)
 		))
 		expect(year).toBe('2021');
+	await expect(page.locator('[data-year-group]:visible h2')).toHaveText([
+		'2021',
+	]);
 	await expect(page.locator('#appearance-count')).toHaveText(
 		new RegExp(
 			`^${await page.locator('#appearances article:visible').count()} appearance`
