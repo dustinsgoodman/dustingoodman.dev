@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import config from '../astro.config.mjs';
+import config, { topicRedirects } from '../astro.config.mjs';
 
 // Headers and redirects come from netlify.toml and dist/_redirects, which only
 // Netlify applies, so these run against a deploy preview (BASE_URL) only.
@@ -32,5 +32,24 @@ for (const [from, to] of Object.entries(config.redirects ?? {})) {
 		expect(new URL(response.headers().location, 'http://x').pathname).toMatch(
 			new RegExp(`^${target}/?$`)
 		);
+	});
+}
+
+for (const [from, to] of Object.entries(topicRedirects)) {
+	for (const [oldPath, newPath] of [
+		[from, `${to}/`],
+		[`${from}/2`, `${to}/2`],
+	]) {
+		test(`${oldPath} answers with a 301 to ${newPath}`, async ({ request }) => {
+			const response = await request.get(oldPath, { maxRedirects: 0 });
+			expect(response.status()).toBe(301);
+			expect(new URL(response.headers().location, 'http://x').pathname).toBe(
+				newPath
+			);
+		});
+	}
+	test(`${to}/ serves the topic page`, async ({ request }) => {
+		const response = await request.get(`${to}/`, { maxRedirects: 0 });
+		expect(response.status()).toBe(200);
 	});
 }

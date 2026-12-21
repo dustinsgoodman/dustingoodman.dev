@@ -6,6 +6,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import fs from 'node:fs';
+import { allCategories, categorySlug } from './src/types/categories';
 
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeExternalLinks from 'rehype-external-links';
@@ -18,6 +19,18 @@ const redirects = {
 		'/blog/20240506-thoughts-on-the-future-of-http-apis',
 };
 
+// Topic pages moved from their labels (/blog/Engineering%20Leadership) to
+// slugs. These are written to _redirects only, without `!`: Netlify then
+// redirects only when no file exists at the old path.
+export const topicRedirects = Object.fromEntries(
+	allCategories
+		.filter((category) => categorySlug(category) !== category)
+		.map((category) => [
+			`/blog/${encodeURI(category)}`,
+			`/blog/${categorySlug(category)}`,
+		])
+);
+
 // Astro writes each redirect as an HTML page with a meta refresh. Netlify
 // serves real 301s from _redirects; `!` lets them win over those pages.
 /** @type {import('astro').AstroIntegration} */
@@ -25,9 +38,13 @@ const netlifyRedirects = {
 	name: 'netlify-redirects',
 	hooks: {
 		'astro:build:done': ({ dir }) => {
-			const rules = Object.entries(redirects).map(
-				([from, to]) => `${from} ${to} 301!`
-			);
+			const rules = [
+				...Object.entries(redirects).map(([from, to]) => `${from} ${to} 301!`),
+				...Object.entries(topicRedirects).flatMap(([from, to]) => [
+					`${from} ${to}/ 301`,
+					`${from}/* ${to}/:splat 301`,
+				]),
+			];
 			fs.writeFileSync(new URL('_redirects', dir), rules.join('\n') + '\n');
 		},
 	},
