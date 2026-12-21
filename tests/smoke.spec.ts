@@ -123,4 +123,9 @@ test('unknown pages return the 404 page', async ({ page }) => {
 	expect(response?.status()).toBe(404);
 	await expect(page).toHaveTitle('Not found | Dustin Goodman');
 	await expect(page.locator('header')).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+		'Page not found'
+	);
+	await page.getByRole('link', { name: 'Read the blog' }).click();
+	await expect(page).toHaveURL(/\/blog\/$/);
 });

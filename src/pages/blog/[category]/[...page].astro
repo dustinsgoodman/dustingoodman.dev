@@ -1,7 +1,11 @@
 ---
 import type { GetStaticPaths, Page } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { allCategories } from 'src/types/categories';
+import {
+	allCategories,
+	categorySlug,
+	type Category,
+} from 'src/types/categories';
 import Layout from '@/layouts/base.astro';
 import BlogIndex from '@/components/BlogIndex.astro';
 import { sortCollectionByDateDesc } from '@/utils/date';
@@ -26,7 +30,8 @@ export const getStaticPaths = (async ({ paginate }) => {
 			post.data.tags.includes(category)
 		);
 		return paginate(filteredPosts, {
-			params: { category },
+			params: { category: categorySlug(category) },
+			props: { category },
 			pageSize: 6,
 		});
 	});
@@ -34,11 +39,10 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 export type Props = {
 	page: Page<CollectionEntry<'blog'>>;
-	category: string;
+	category: Category;
 };
 
-const { page } = Astro.props;
-const { category } = Astro.params;
+const { page, category } = Astro.props;
 ---
 
 <Layout

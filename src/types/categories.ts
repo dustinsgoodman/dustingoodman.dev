@@ -16,3 +16,8 @@ export const allCategories = [
 	'Serverless',
 	'TypeScript',
 ] as const;
+
+export type Category = (typeof allCategories)[number];
+
+export const categorySlug = (category: Category) =>
+	category.toLowerCase().replaceAll('.', '').replaceAll(' ', '-');

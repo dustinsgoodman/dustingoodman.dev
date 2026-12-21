@@ -1,13 +1,13 @@
 ---
 import { type Page } from 'astro';
-import type { allCategories } from 'src/types/categories';
+import { categorySlug, type Category } from 'src/types/categories';
 import BlogPostPreview from '@/components/BlogPostPreview.astro';
 import Pagination from '@/components/Pagination.astro';
 import BlogCategorySelector from '@/components/BlogCategorySelector.astro';
 
 export type Props = {
 	page: Page;
-	category?: (typeof allCategories)[number];
+	category?: Category;
 };
 
 const { page, category } = Astro.props;
@@ -21,5 +21,8 @@ const { page, category } = Astro.props;
 	>
 		{page.data.map((post) => <BlogPostPreview post={post} />)}
 	</div>
-	<Pagination page={page} path="/blog" />
+	<Pagination
+		page={page}
+		path={category ? `/blog/${categorySlug(category)}` : '/blog'}
+	/>
 </section>
