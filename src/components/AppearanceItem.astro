@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import ShowMore from '@/components/react/ShowMore.tsx';
 import { formatDate } from '@/utils/date';
 import { type Appearance, kindLabels } from '@/utils/appearances';
@@ -17,6 +18,7 @@ const {
 	linkLabel,
 	embed,
 	thumbnail,
+	cover,
 } = Astro.props.appearance;
 ---
 
@@ -35,6 +37,20 @@ const {
 				class="group relative box-border flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-blue-600 to-blue-900 p-4 text-white"
 			>
 				<span class="text-center text-lg font-semibold">{venue}</span>
+				{cover && <Image
+					src={cover}
+					alt=""
+					width={480}
+					loading="lazy"
+					class="absolute inset-0 h-full w-full scale-150 object-cover opacity-80 blur-2xl"
+				/>}
+				{cover && <Image
+					src={cover}
+					alt=""
+					width={480}
+					loading="lazy"
+					class="absolute inset-0 h-full w-full object-contain"
+				/>}
 				{thumbnail && <img
 					src={thumbnail}
 					alt=""

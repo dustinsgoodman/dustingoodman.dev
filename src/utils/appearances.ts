@@ -1,4 +1,11 @@
+import type { ImageMetadata } from 'astro';
 import type { CollectionEntry } from 'astro:content';
+import buildItBetter from '@/images/podcasts/build-it-better.jpg';
+import compressedfm from '@/images/podcasts/compressedfm.jpg';
+import fsjam from '@/images/podcasts/fsjam.jpg';
+import humanSideOfDev from '@/images/podcasts/human-side-of-dev.jpg';
+import leadershipExchange from '@/images/podcasts/leadership-exchange.jpg';
+import modernWeb from '@/images/podcasts/modern-web.jpg';
 
 export const appearanceKinds = ['video', 'podcast', 'talk'] as const;
 export type AppearanceKind = (typeof appearanceKinds)[number];
@@ -20,7 +27,17 @@ export interface Appearance {
 	linkLabel: string;
 	embed?: string;
 	thumbnail?: string;
+	cover?: ImageMetadata;
 }
+
+const podcastCovers: Record<string, ImageMetadata> = {
+	'Build IT Better': buildItBetter,
+	COMPRESSEDfm: compressedfm,
+	FSJam: fsjam,
+	'Human Side of Dev': humanSideOfDev,
+	'The Leadership Exchange': leadershipExchange,
+	'Modern Web': modernWeb,
+};
 
 const youtubeId = (url: string) =>
 	url.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})/)?.[1];
@@ -59,6 +76,7 @@ export function toAppearances(
 			linkLabel: `Listen on ${data.source}`,
 			embed: data.embed,
 			thumbnail: thumbnailFor(data.embed),
+			cover: podcastCovers[data.podcast],
 		})),
 		...talks.map(({ id, data }) => ({
 			id: `talk-${id}`,
