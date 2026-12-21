@@ -1,91 +1,129 @@
 ---
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Layout from '@/layouts/base.astro';
-import RolePill from '@/components/RolePill.astro';
 import headshotImg from '@/images/assets/headshot.jpg';
 import { socialLinks } from '@/utils/constants';
 
 import MicIcon from '@/components/Icons/MicIcon.astro';
 import PencilIcon from '@/components/Icons/PencilIcon.astro';
 import TeamIcon from '@/components/Icons/TeamIcon.astro';
+
+const [posts, conferences, podcasts, videos] = await Promise.all([
+	getCollection('blog', (post) => !post.data.redirectUrl),
+	getCollection('conferences'),
+	getCollection('podcasts'),
+	getCollection('videos'),
+]);
+const firstTalkYear = Math.min(
+	...[...conferences, ...podcasts, ...videos].map((entry) =>
+		entry.data.date.getUTCFullYear()
+	)
+);
+const highlights = [
+	{ value: posts.length, label: 'blog posts' },
+	{ value: conferences.length, label: 'conference talks' },
+	{ value: podcasts.length, label: 'podcast episodes' },
+	{ value: videos.length, label: 'videos' },
+];
+const roles = [
+	{ icon: TeamIcon, label: 'Engineering Leader' },
+	{ icon: MicIcon, label: 'Speaker' },
+	{ icon: PencilIcon, label: 'Writer' },
+];
+const linkedIn = socialLinks.find(({ label }) => label.includes('LinkedIn'))!;
 ---
 
 <Layout
 	title="About | Dustin Goodman"
 	description="Learn more about Dustin Goodman"
 >
-	<section class="relative container mx-auto flex flex-col items-center">
-		<h1 class="my-2 text-center">I'm Dustin Goodman</h1>
+	<section
+		class="mx-auto box-border grid max-w-5xl items-start gap-8 px-4 py-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:py-8"
+	>
 		<Image
-			class="my-2 block w-1/2 rounded-xl md:w-1/4"
+			class="mx-auto block w-2/3 rounded-xl md:w-full"
 			src={headshotImg}
 			alt="Dustin Goodman Headshot"
-			loading="lazy"
 			width="1136"
 			height="1136"
 		/>
-		<div class="my-4 flex flex-wrap space-x-4">
-			<RolePill>
-				<TeamIcon className="inline" />
-				<span class="hidden sm:inline">&nbsp; Engineering Leader</span>
-			</RolePill>
-			<RolePill>
-				<MicIcon className="inline" />
-				<span class="hidden sm:inline">&nbsp; Speaker</span>
-			</RolePill>
-			<RolePill>
-				<PencilIcon className="inline" />
-				<span class="hidden sm:inline">&nbsp; Writer</span>
-			</RolePill>
-		</div>
-	</section>
-	<section
-		class="relative container mx-auto flex max-w-prose flex-col items-center py-4"
-	>
-		<p class="px-2">
-			I am an engineering leader, writer, speaker, and dog dad. Most recently, I
-			was a Senior Engineering Manager at
-			<a
-				href="https://clickup.com/"
-				target="_blank"
-				rel="noopener noreferrer"
-				class="text-blue-800 underline hover:text-blue-500 dark:text-blue-200 dark:hover:text-blue-400"
-				>ClickUp</a
-			>, where I led their Chat and Tasks teams to help people be more
-			productive and save them time. I am an expert product engineer with over a
-			decade of industry experience leading product and engineering teams to
-			deliver solutions to their target audiences with first-in-class user
-			experiences.
-		</p>
-		<p class="px-2">
-			I'm a technologist who presents on stages around the USA. My blog contains
-			topics ranging from leadership learnings to technical deep dives. My goal
-			is to share my experiences with those willing to learn about them.
-		</p>
-		<p class="px-2">
-			My expertise is in React, GraphQL, and Serverless technologies. However,
-			I've worked in a variety of technologies and toolchains and am versatile
-			to any web-based technology stack and team.
-		</p>
-	</section>
-	<section class="relative container mx-auto flex flex-col items-center">
-		<h2 class="mb-4 text-center text-xl font-bold uppercase">
-			Connect with me
-		</h2>
-		<ul
-			class="ml-0 flex list-none flex-wrap items-center justify-center space-x-4 px-8"
-		>
-			{socialLinks.map(({ href, label, icon: Icon }) => <li>
+		<div>
+			<h1 class="mt-0 mb-4 text-center md:text-left">I'm Dustin Goodman</h1>
+			<div class="mb-6 flex flex-wrap justify-center gap-2 md:justify-start">
+				{roles.map(({ icon: Icon, label }) => <span
+					class="flex items-center gap-2 rounded-full bg-blue-200 px-3 py-1 text-sm font-semibold text-blue-900 dark:bg-slate-800 dark:text-blue-100"
+				>
+					<Icon className="inline" />
+					{label}
+				</span>)}
+			</div>
+			<p>
+				I am an engineering leader, writer, speaker, and dog dad. Most recently,
+				I was a Senior Engineering Manager at
 				<a
-					href={href}
+					href="https://clickup.com/"
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label={label}
-					class="block rounded-full bg-blue-600 p-2 text-4xl text-white hover:bg-blue-900 hover:text-slate-100 dark:bg-white dark:text-blue-900 dark:hover:bg-slate-300 dark:hover:text-blue-700"
-				>
-					<Icon />
-				</a>
-			</li>)}
-		</ul>
+					class="text-blue-800 underline hover:text-blue-500 dark:text-blue-200 dark:hover:text-blue-400"
+					>ClickUp</a
+				>, where I led their Chat and Tasks teams to help people be more
+				productive and save them time. I am an expert product engineer with over
+				a decade of industry experience leading product and engineering teams to
+				deliver solutions to their target audiences with first-in-class user
+				experiences.
+			</p>
+			<p>
+				I'm a technologist who presents on stages around the USA. My blog
+				contains topics ranging from leadership learnings to technical deep
+				dives. My goal is to share my experiences with those willing to learn
+				about them.
+			</p>
+			<p>
+				My expertise is in React, GraphQL, and Serverless technologies. However,
+				I've worked in a variety of technologies and toolchains and am versatile
+				to any web-based technology stack and team.
+			</p>
+		</div>
+	</section>
+	<section class="mx-auto box-border max-w-5xl px-4 py-4">
+		<h2 class="mb-4 text-center text-xl font-bold uppercase">
+			Since {firstTalkYear}
+		</h2>
+		<dl class="grid grid-cols-2 gap-4 md:grid-cols-4">
+			{highlights.map(({ value, label }) => <div
+				class="box-border flex flex-col-reverse rounded-xl bg-white p-4 text-center dark:bg-black"
+			>
+				<dt class="text-sm text-gray-700 dark:text-gray-300">{label}</dt>
+				<dd class="ml-0 text-3xl font-bold text-blue-800 dark:text-blue-200">
+					{value}
+				</dd>
+			</div>)}
+		</dl>
+	</section>
+	<section
+		class="mx-auto box-border flex max-w-5xl flex-col items-center px-4 py-8 text-center"
+	>
+		<h2 class="mb-2 text-xl font-bold uppercase">Get in touch</h2>
+		<p>The best way to reach me is a message on LinkedIn.</p>
+		<a
+			href={linkedIn.href}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="mb-8 rounded-md border-2 border-blue-600 bg-blue-600 px-4 py-2 font-medium text-white hover:border-blue-800 hover:bg-blue-800 hover:text-white hover:no-underline dark:border-blue-100 dark:bg-blue-100 dark:text-slate-900 dark:hover:bg-blue-200"
+		>
+			Message me on LinkedIn
+		</a>
+		<div class="flex flex-wrap items-center justify-center gap-4">
+			{socialLinks.map(({ href, label, icon: Icon }) => <a
+				href={href}
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label={label}
+				class="block rounded-full bg-blue-600 p-2 text-4xl text-white hover:bg-blue-900 hover:text-slate-100 dark:bg-white dark:text-blue-900 dark:hover:bg-slate-300 dark:hover:text-blue-700"
+			>
+				<Icon />
+			</a>)}
+		</div>
 	</section>
 </Layout>
