@@ -7,9 +7,9 @@ import YoutubeIcon from '@/components/Icons/YoutubeIcon.astro';
 
 export const socialLinks = [
 	{
-		href: 'https://bsky.app/profile/dustingoodman.dev',
-		label: "Dustin's Bluesky",
-		icon: BlueskyIcon,
+		href: 'https://github.com/dustinsgoodman',
+		label: "Dustin's Github",
+		icon: GithubIcon,
 	},
 	{
 		href: 'https://www.linkedin.com/in/dustinsgoodman/',
@@ -17,9 +17,9 @@ export const socialLinks = [
 		icon: LinkedInIcon,
 	},
 	{
-		href: 'https://github.com/dustinsgoodman',
-		label: "Dustin's Github",
-		icon: GithubIcon,
+		href: 'https://www.youtube.com/@dustinsgoodman/featured',
+		label: "Dustin's YouTube",
+		icon: YoutubeIcon,
 	},
 	{
 		href: 'https://www.twitch.tv/dustinsgoodman',
@@ -27,9 +27,9 @@ export const socialLinks = [
 		icon: TwitchIcon,
 	},
 	{
-		href: 'https://www.youtube.com/@dustinsgoodman/featured',
-		label: "Dustin's YouTube",
-		icon: YoutubeIcon,
+		href: 'https://bsky.app/profile/dustingoodman.dev',
+		label: "Dustin's Bluesky",
+		icon: BlueskyIcon,
 	},
 	{
 		href: 'https://twitter.com/dustinsgoodman',
