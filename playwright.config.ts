@@ -8,6 +8,8 @@ export default defineConfig({
 	testDir: 'tests',
 	forbidOnly: !!process.env.CI,
 	retries: process.env.CI ? 1 : 0,
+	// A test that only passes on retry still fails the run, so it gets looked at.
+	failOnFlakyTests: !!process.env.CI,
 	reporter: process.env.CI ? [['github'], ['list']] : 'list',
 	use: { baseURL, trace: 'retain-on-failure' },
 	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
