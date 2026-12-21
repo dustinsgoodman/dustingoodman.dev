@@ -19,7 +19,7 @@ const [latestTalk] = (await getCollection('videos')).sort(
 
 <Layout
 	title="Welcome | Dustin Goodman"
-	description="Personal website for Dustin Goodman. Contains blog posts and other content related to web development."
+	description="Engineering leadership, React, GraphQL and serverless: what I've learned leading teams and shipping products, in posts and talks."
 >
 	<HeroBanner latestTalk={latestTalk} />
 	<BlogPreviewSection blogPosts={recentBlogPosts} />
