@@ -1,8 +1,12 @@
 ---
-import { allCategories } from 'src/types/categories';
+import {
+	allCategories,
+	categorySlug,
+	type Category,
+} from 'src/types/categories';
 
 export type Props = {
-	activeCategory?: (typeof allCategories)[number];
+	activeCategory?: Category;
 };
 
 const { activeCategory } = Astro.props;
@@ -10,7 +14,7 @@ const topics = [
 	{ label: 'All', href: '/blog/', active: !activeCategory },
 	...allCategories.map((category) => ({
 		label: category,
-		href: `/blog/${category}`,
+		href: `/blog/${categorySlug(category)}/`,
 		active: category === activeCategory,
 	})),
 ];
