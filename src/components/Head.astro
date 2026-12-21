@@ -7,14 +7,20 @@ export interface Props {
 	socialImage?: string;
 	canonicalUrl?: string;
 	redirectUrl?: string;
+	type?: 'website' | 'article';
+	publishedTime?: Date;
+	noindex?: boolean;
 }
 
 const {
 	title = 'Dustin Goodman: Personal Site',
 	description = 'The personal site of Dustin Goodman',
 	socialImage = new URL(avatarImg.src, Astro.site).toString(),
-	canonicalUrl = 'https://dustingoodman.dev',
+	canonicalUrl = new URL(Astro.url.pathname, Astro.site).href,
 	redirectUrl,
+	type = 'website',
+	publishedTime,
+	noindex = false,
 } = Astro.props;
 ---
 
@@ -24,6 +30,11 @@ const {
 {redirectUrl && <meta http-equiv="refresh" content={`0;url=${redirectUrl}`} />}
 
 <title>{title}</title>
+{noindex ? (
+	<meta name="robots" content="noindex" />
+) : (
+	<link rel="canonical" href={canonicalUrl} />
+)}
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -38,11 +49,15 @@ const {
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={socialImage} />
 
-<meta property="og:type" content="article" />
+<meta property="og:type" content={type} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:image" content={socialImage} />
+{publishedTime && <meta
+	property="article:published_time"
+	content={publishedTime.toISOString()}
+/>}
 
 <!-- Global site tag (gtag.js) - Google Analytics -->
 <script

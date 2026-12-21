@@ -7,7 +7,6 @@ export async function getStaticPaths() {
 	const posts = await getCollection('blog');
 
 	return posts.map((post) => {
-		console.log('getStaticPaths', post.id);
 		return {
 			params: {
 				id: post.id,
@@ -24,9 +23,12 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, heroImage, redirectUrl, originalArticle } =
+const { title, description, date, heroImage, redirectUrl, originalArticle } =
 	post.data;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const canonicalUrl =
+	redirectUrl ||
+	originalArticle ||
+	new URL(Astro.url.pathname, Astro.site).href;
 const { Content } = await render(post);
 ---
 
@@ -36,6 +38,8 @@ const { Content } = await render(post);
 	socialImage={`https://dustingoodman.dev${heroImage.src}`}
 	canonicalUrl={canonicalUrl}
 	redirectUrl={redirectUrl || originalArticle}
+	type="article"
+	publishedTime={date}
 >
 	<BlogPost post={post}>
 		<Content />
