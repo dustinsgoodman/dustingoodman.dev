@@ -12,12 +12,15 @@ const recentBlogPosts = (
 )
 	.sort(sortCollectionByDateDesc)
 	.slice(0, 3);
+const [latestTalk] = (await getCollection('videos')).sort(
+	sortCollectionByDateDesc
+);
 ---
 
 <Layout
 	title="Welcome | Dustin Goodman"
 	description="Personal website for Dustin Goodman. Contains blog posts and other content related to web development."
 >
-	<HeroBanner />
+	<HeroBanner latestTalk={latestTalk} />
 	<BlogPreviewSection blogPosts={recentBlogPosts} />
 </Layout>
