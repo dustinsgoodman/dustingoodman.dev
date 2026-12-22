@@ -43,6 +43,20 @@ test('mobile menu opens with the navigation links', async ({ page }) => {
 	await expect(page).toHaveURL(/\/talks\/?$/);
 });
 
+test('home page card shows the newest post or talk', async ({ page }) => {
+	const dateIn = async (locator: import('@playwright/test').Locator) =>
+		Date.parse(
+			(await locator.innerText()).match(/[a-z]{3} \d{1,2}, \d{4}/i)![0]
+		);
+	await page.goto('/');
+	const shown = await dateIn(page.locator('#latest'));
+	const post = await dateIn(page.locator('#blog article').first());
+	await page.goto('/talks/');
+	const talk = await dateIn(page.locator('#appearances article').first());
+
+	expect(shown).toBe(Math.max(post, talk));
+});
+
 test('"Read more" expands a talk card', async ({ page }) => {
 	await page.goto('/talks/');
 	const cards = page.locator('article');

@@ -1,26 +1,42 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/base.astro';
-import HeroBanner from '@/components/HeroBanner.astro';
+import HeroBanner, { type Latest } from '@/components/HeroBanner.astro';
 import BlogPreviewSection from '@/components/BlogPreviewSection.astro';
+import { toAppearances } from '@/utils/appearances';
 import { sortCollectionByDateDesc } from '@/utils/date';
 
-const recentBlogPosts = (
-	await getCollection('blog', (post) => {
-		return import.meta.env.MODE !== 'production' || !!post.data.date;
-	})
-)
-	.sort(sortCollectionByDateDesc)
-	.slice(0, 3);
-const [latestTalk] = (await getCollection('videos')).sort(
-	sortCollectionByDateDesc
+const posts = (
+	await getCollection('blog', (post) => !post.data.redirectUrl)
+).sort(sortCollectionByDateDesc);
+const [post] = posts;
+const [appearance] = toAppearances(
+	await getCollection('videos'),
+	await getCollection('podcasts'),
+	await getCollection('conferences')
 );
+
+const latest: Latest =
+	post.data.date >= appearance.date
+		? {
+				kind: 'post',
+				title: post.data.title,
+				date: post.data.date,
+				href: post.data.originalArticle ?? `/blog/${post.id}/`,
+			}
+		: {
+				kind: appearance.kind === 'podcast' ? 'podcast' : 'talk',
+				title: appearance.title,
+				date: appearance.date,
+				href: '/talks/',
+				detail: appearance.venue,
+			};
 ---
 
 <Layout
 	title="Welcome | Dustin Goodman"
 	description="Engineering leadership, React, GraphQL and serverless: what I've learned leading teams and shipping products, in posts and talks."
 >
-	<HeroBanner latestTalk={latestTalk} />
-	<BlogPreviewSection blogPosts={recentBlogPosts} />
+	<HeroBanner latest={latest} />
+	<BlogPreviewSection blogPosts={posts.slice(0, 3)} />
 </Layout>
