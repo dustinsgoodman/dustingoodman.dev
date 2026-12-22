@@ -1,12 +1,32 @@
 # AGENTS.md
 
-- Run `pnpm verify` before every commit (pnpm 12 through Corepack; pnpm settings live in `pnpm-workspace.yaml`, not `package.json` or `.npmrc`). It type-checks, lints (oxlint), checks formatting (oxfmt), builds and audits dependencies. CI also checks every internal link and anchor in the build with lychee.
-- Netlify builds a deploy preview for every PR. Check it there; production is dustingoodman.dev.
-- Experimental designs that change the experience (a new layout, a redesign, visuals or copy an agent chose) need Dustin's review before they ship. Changes with clear, measurable success criteria (a requested reordering, new filter options, a contrast fix for accessibility) ship on evidence: before/after screenshots in the PR and clean CI. Dependency upgrades must keep the site looking the same: compare against a build of `main`.
-- Content in `src/content` is Dustin's own writing. Fix typos, dates and dead links; raise factual disagreements as issues instead of rewriting claims.
-- Talks page entries whose recording went private keep their original links.
-- Every PR gets a `compare-builds` comment: page text and screenshots against the base branch. To run it locally, build both branches and run `pnpm compare <base dist> <head dist> <out dir>`. Read it before calling a change visually safe.
-- Smoke tests in `tests/` cover the theme toggle, mobile menu, "Read more", copy button, redirects and 404. `pnpm test:smoke` runs them on the local build; CI runs them against the Netlify deploy preview. Run `pnpm exec playwright install chromium` once first.
-- A weekly workflow checks external links (lychee, `lychee.toml`) and recordings (`scripts/check-media.mjs`), and keeps one `link-check` issue open while anything fails. Recordings Dustin keeps linking to although they are down are listed in `KNOWN_DOWN` in that script.
-- `tests/a11y.spec.ts` runs axe (WCAG 2 A and AA) on five pages in light and dark. Known failures are counted in `tests/a11y-baseline.json`; anything above them fails. After fixing some, run `A11Y_UPDATE=1 pnpm exec playwright test tests/a11y.spec.ts` to lower the baseline.
-- Hosting rules live in `netlify.toml` (caching, security headers). Redirects stay in `astro.config.mjs`; the build turns them into real 301s in `dist/_redirects`. `tests/hosting.spec.ts` checks both and only runs against a deploy preview.
+Dustin Goodman's site, dustingoodman.dev. Merging to `main` deploys it to production.
+
+## What needs Dustin
+
+- Wait for his review on experimental designs that change the experience: a new layout, a redesign, or visuals or copy an agent chose.
+- Ship on evidence when success can be measured, such as a requested reordering, a new filter option or a contrast fix. Evidence is before/after screenshots in the PR plus clean CI.
+- `src/content` is his own writing. Fix typos, dates and dead links. Raise factual disagreements as issues, and don't rewrite his claims or invent facts about him.
+
+## Before you commit
+
+- Run `pnpm verify`. Its smoke tests need `pnpm exec playwright install chromium` once.
+- Free port 4321 first. The smoke tests reuse any server already there, including `astro dev` or another worktree's preview, and then test the wrong site.
+- pnpm 12 comes from Corepack. Its settings go in `pnpm-workspace.yaml`, not `package.json` or `.npmrc`.
+
+## Pull requests
+
+- Merge `origin/main` into the branch before trusting a smoke failure. CI tests the PR merged with `main`, but the Netlify preview it runs against is built from the branch alone, so a new topic or redirect on `main` fails every older branch.
+- A test that passes only on retry fails CI. Find out why instead of rerunning it.
+- Read the `compare-builds` comment before calling a change visually safe. It hides images, iframes and videos, so check those yourself. To run it locally: `pnpm compare <base dist> <head dist> <out dir>`.
+- Screenshots pair light with light and dark with dark.
+- Dependency upgrades must leave the site looking the same as a build of `main`.
+
+## Traps
+
+- Blog posts have no draft state. Anything in `src/content/blog` goes live on merge, even with a future date.
+- When a recording goes private, keep its Talks entry and original link, and add it to `KNOWN_DOWN` in `scripts/check-media.mjs`. Otherwise the weekly link check keeps a `link-check` issue open.
+- `A11Y_UPDATE=1 pnpm exec playwright test tests/a11y.spec.ts` rewrites the whole baseline, new failures included. Use it only to lower counts, and check the diff. Add new pages to `PAGES` in that spec.
+- Redirects go in `astro.config.mjs`, not `netlify.toml`; the build writes them to `dist/_redirects`. Only a deploy preview applies them and the `netlify.toml` headers, so `tests/hosting.spec.ts` skips locally.
+- `src/styles/base.css` sets `box-content` on everything. Add `box-border` when an element has both padding and a set width.
+- The first bio in `bio-updates.txt` is repeated in `src/pages/speaking.astro`. Change both.
